@@ -225,10 +225,13 @@ export function mobileApplicationSchema(app: {
   description: string;
   /** Site-relative path of the page about the app. */
   url: string;
-  /** The store listing a visitor installs from. */
-  installUrl: string;
+  /** Every store listing a visitor can install from; the first is primary. */
+  storeUrls: string[];
   operatingSystem: string;
   category: string;
+  /** True only when nothing is paywalled. Ads alone keep it free; a trial
+   *  that ends in a purchase does not. */
+  free: boolean;
   inLanguage?: string[];
   featureList?: string[];
   dateModified?: string;
@@ -240,19 +243,20 @@ export function mobileApplicationSchema(app: {
     ...(app.alternateName ? { alternateName: app.alternateName } : {}),
     description: app.description,
     url: absoluteUrl(app.url),
-    installUrl: app.installUrl,
-    downloadUrl: app.installUrl,
-    sameAs: [app.installUrl],
+    installUrl: app.storeUrls[0],
+    downloadUrl: app.storeUrls[0],
+    sameAs: app.storeUrls,
     operatingSystem: app.operatingSystem,
     applicationCategory: app.category,
     ...(app.inLanguage ? { inLanguage: app.inLanguage } : {}),
     ...(app.featureList ? { featureList: app.featureList } : {}),
     ...(app.dateModified ? { dateModified: app.dateModified } : {}),
-    isAccessibleForFree: true,
+    isAccessibleForFree: app.free,
+    // The download itself is free for every app we publish.
     offers: {
       '@type': 'Offer',
       price: '0',
-      priceCurrency: 'BDT',
+      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
     },
     author: { '@id': ORGANIZATION_ID },

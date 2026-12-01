@@ -5,6 +5,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { getCurrentUser } from '@/lib/session';
 import { SHOWN_VERTICALS } from '@/lib/verticals';
 import { PLAY_APPS, PLAY_DEVELOPER_URL, playUrl } from '@/lib/play-apps';
+import { pageForPlayId } from '@/lib/app-pages';
 import {
   buildMetadata, jsonLd, organizationSchema, websiteSchema,
   SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION,
@@ -138,7 +139,7 @@ export default async function HomePage() {
               {PLAY_APPS.map((app, i) => (
                 <li key={app.id}>
                   <a
-                    href={playUrl(app.id)}
+                    href={pageForPlayId(app.id) ?? playUrl(app.id)}
                     className="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-3 py-4
                                hover:bg-surface-sunken/60 sm:px-2"
                   >
@@ -154,7 +155,9 @@ export default async function HomePage() {
                     </span>
                     <span className="flex items-center gap-1 text-micro font-medium text-ink-subtle
                                      group-hover:text-accent-ink">
-                      <span className="hidden sm:inline">Google Play</span> <Arrow />
+                      <span className="hidden sm:inline">
+                        {pageForPlayId(app.id) ? 'Details' : 'Google Play'}
+                      </span> <Arrow />
                     </span>
                   </a>
                 </li>

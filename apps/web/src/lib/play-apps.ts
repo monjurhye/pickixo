@@ -14,8 +14,6 @@ export type PlayApp = {
   /** Short and factual, from the listing title. */
   blurb: string;
   privacy?: string;
-  /** The app's own page on this site, once it has one. */
-  page?: string;
 };
 
 export const PLAY_DEVELOPER_URL =
@@ -51,7 +49,6 @@ export const PLAY_APPS: PlayApp[] = [
     nameBn: 'ট্রেনের সময়সূচি',
     blurb: 'Bangladesh train schedules, off days and estimated train positions.',
     privacy: '/pathik-api/privacy',
-    page: '/pathik',
   },
   {
     id: 'com.pickixo.polyscan',
