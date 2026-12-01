@@ -213,6 +213,67 @@ export function softwareApplicationSchema(app: {
   };
 }
 
+/**
+ * MobileApplication for one of our store apps, on its own page.
+ *
+ * Same rule as above: only what the page shows. No aggregateRating unless the
+ * page displays the store rating it came from, and the price is the store's.
+ */
+export function mobileApplicationSchema(app: {
+  name: string;
+  alternateName?: string;
+  description: string;
+  /** Site-relative path of the page about the app. */
+  url: string;
+  /** The store listing a visitor installs from. */
+  installUrl: string;
+  operatingSystem: string;
+  category: string;
+  inLanguage?: string[];
+  featureList?: string[];
+  dateModified?: string;
+}) {
+  return {
+    '@type': 'MobileApplication',
+    '@id': `${absoluteUrl(app.url)}#app`,
+    name: app.name,
+    ...(app.alternateName ? { alternateName: app.alternateName } : {}),
+    description: app.description,
+    url: absoluteUrl(app.url),
+    installUrl: app.installUrl,
+    downloadUrl: app.installUrl,
+    sameAs: [app.installUrl],
+    operatingSystem: app.operatingSystem,
+    applicationCategory: app.category,
+    ...(app.inLanguage ? { inLanguage: app.inLanguage } : {}),
+    ...(app.featureList ? { featureList: app.featureList } : {}),
+    ...(app.dateModified ? { dateModified: app.dateModified } : {}),
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'BDT',
+      availability: 'https://schema.org/InStock',
+    },
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
+/** FAQPage from the same items the page renders, so markup never says more
+ *  than the visitor can read. */
+export function faqSchema(path: string, items: readonly { q: string; a: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${absoluteUrl(path)}#faq`,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+}
+
 /** Wraps nodes into one @graph, which is how the pieces reference each other. */
 export function jsonLd(...nodes: object[]) {
   return JSON.stringify({

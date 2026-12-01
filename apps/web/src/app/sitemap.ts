@@ -92,6 +92,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     // Land-services helper: static links, converter and checklist.
     { url: absoluteUrl('/bhumi-seba'), changeFrequency: 'monthly' as const, priority: 0.7 },
+    // App pages: what a search engine or AI answer quotes about each app.
+    { url: absoluteUrl('/pathik'), lastModified: new Date('2026-12-01'), changeFrequency: 'monthly' as const, priority: 0.8 },
     // Company and policy pages. /shop and each product page join once there is
     // something to sell: an empty shop is noindex, and the sitemap must agree.
     ...['/about', '/our-apps', '/contact', '/terms', '/privacy', '/refund-policy',

@@ -44,11 +44,12 @@ export default function OurAppsPage() {
         {PLAY_APPS.map((app) => (
           <li key={app.id} className="border-b border-border py-4">
             <p className="text-subheading text-ink">
-              {app.name}
+              {app.page ? <a href={app.page}>{app.name}</a> : app.name}
               {app.nameBn ? <span lang="bn" className="ml-2 text-small font-normal text-ink-muted">{app.nameBn}</span> : null}
             </p>
             <p className="mt-1">{app.blurb}</p>
             <p className="mt-1 text-small">
+              {app.page ? <><a href={app.page}>About {app.name}</a> · </> : null}
               <a href={playUrl(app.id)}>Get it on Google Play</a>
               {app.privacy ? <> · <a href={app.privacy}>Privacy policy</a></> : null}
             </p>
