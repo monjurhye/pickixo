@@ -37,6 +37,7 @@ PAGES='
 /polyscan/support|polyscan/support.html|text/html
 /plantally/privacy|plantally/privacy.html|text/html
 /plantally/support|plantally/support.html|text/html
+/plantally|plantally/index.html|text/html
 /app-ads.txt|app-ads.txt|text/plain
 /google700d9b513a5db788.html|google700d9b513a5db788.html|text/html
 '
