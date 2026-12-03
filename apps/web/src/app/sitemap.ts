@@ -4,6 +4,7 @@ import { SITE_URL, absoluteUrl } from '@/lib/seo';
 import { SHOWN_VERTICALS, SUBMENUS } from '@/lib/verticals';
 import { PRODUCTS } from '@/lib/business';
 import { APP_PAGES } from '@/lib/app-pages';
+import { BASE as SOHOJ, chapterPath, classIds, classPath, getBook } from '@/lib/sohoj/content';
 
 type SitemapData = {
   apps: { route: string; updated_at: string; vertical: string }[];
@@ -93,6 +94,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     // Land-services helper: static links, converter and checklist.
     { url: absoluteUrl('/bhumi-seba'), changeFrequency: 'monthly' as const, priority: 0.7 },
+    // সহজ প্রাথমিক: static pages built from the exported chapter JSON.
+    // Bangla paths are percent-encoded, as a sitemap URL must be.
+    { url: absoluteUrl(encodeURI(SOHOJ)), changeFrequency: 'monthly' as const, priority: 0.8 },
+    ...classIds().flatMap((classId) => {
+      const book = getBook(classId);
+      if (!book || book.chapters.length === 0) return [];
+      return [classPath(classId), ...book.chapters.map((ch) => chapterPath(classId, ch.id))]
+        .map((path) => ({ url: absoluteUrl(encodeURI(path)), changeFrequency: 'monthly' as const, priority: 0.7 }));
+    }),
     // App pages: what a search engine or AI answer quotes about each app.
     ...APP_PAGES.map((app) => ({
       url: absoluteUrl(app.path),
