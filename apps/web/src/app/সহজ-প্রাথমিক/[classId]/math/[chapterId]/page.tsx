@@ -7,6 +7,7 @@ import {
 import { ChapterReader } from '@/components/sohoj/ChapterReader';
 import { Quiz } from '@/components/sohoj/Quiz';
 import { PrintOffer } from '@/components/sohoj/PrintOffer';
+import { ExamSuggestions } from '@/components/sohoj/ExamSuggestions';
 
 /* Plain <a> links: Next 14 client navigation fails on non-ASCII paths
    ("Next-Url" header must be ISO-8859-1) and falls back to a full load anyway. */
@@ -60,6 +61,7 @@ export default function ChapterPage({ params }: P) {
         <nav className="sp-tabs" aria-label="অধ্যায়ের অংশ">
           <a href="#porhi" className="on">📖 পড়ি</a>
           <a href="#quiz">✏️ কুইজ</a>
+          {chapter.suggestions ? <a href="#suggestion">📌 সাজেশন</a> : null}
         </nav>
       </header>
 
@@ -71,6 +73,8 @@ export default function ChapterPage({ params }: P) {
         <h2 className="sp-h2">✏️ কুইজ: নিজে যাচাই করো</h2>
         <Quiz questions={chapter.questions} title={chapter.title} />
       </section>
+
+      {chapter.suggestions ? <ExamSuggestions s={chapter.suggestions} /> : null}
 
       <PrintOffer classId={params.classId} />
 

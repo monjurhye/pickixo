@@ -52,9 +52,16 @@ export type Question =
   | (QBase & { type: 'match'; pairs: { left: string; right: string }[] })
   | (QBase & { type: 'short'; answer: string; exam?: Exam });
 
+export type ExamKey = 'primaryTeacher' | 'bcs' | 'bank' | 'govtJob' | 'admission';
+export type Suggestions = {
+  school: { text: string; speech?: string; marks?: string }[];
+  beyond: { exam: ExamKey; chance: 'high' | 'medium'; why: string; topics: string[];
+    questions: { text: string; answer: string }[] }[];
+};
+
 export type Chapter = {
   classId: string; bookId: string; chapterId: string; title: string;
-  blocks: Block[]; questions: Question[];
+  blocks: Block[]; questions: Question[]; suggestions?: Suggestions;
 };
 export type ChapterRef = { id: string; title: string };
 export type ClassManifest = {
