@@ -52,16 +52,6 @@ const SERVICES = [
   },
 ];
 
-/** Free in the browser, no account needed. */
-const FREE_TOOLS = [
-  { href: '/kids', name: 'Pickixo Kids', nameBn: 'শিশুদের শেখা', note: 'Bangla letters and numbers for ages 4–5, as games.' },
-  { href: '/education/class-2/math', name: 'Class 2 Maths', nameBn: 'দ্বিতীয় শ্রেণির গণিত', note: 'Learn, play and practise, chapter by chapter.' },
-  { href: '/education/class-2/bangla', name: 'Class 2 Bangla', nameBn: 'দ্বিতীয় শ্রেণির বাংলা', note: 'Reading and word games from the textbook.' },
-  { href: '/education/class-2/english', name: 'Class 2 English', nameBn: 'দ্বিতীয় শ্রেণির ইংরেজি', note: 'English lessons with Bangla meanings.' },
-  { href: '/salary-calculator', name: 'Salary calculator', nameBn: 'বেতন ক্যালকুলেটর', note: 'Government salary under the 2026 scale.' },
-  { href: '/bhumi-seba', name: 'Land services', nameBn: 'ভূমি সেবা', note: 'Official links, a land-unit converter and checklists.' },
-];
-
 function Arrow() {
   return (
     <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0" aria-hidden="true">
@@ -212,7 +202,7 @@ export default async function HomePage() {
         </section>
 
         {/* --- featured: সহজ প্রাথমিক ---------------------------------------- */}
-        <section aria-labelledby="featured-heading" className="px-4">
+        <section aria-labelledby="featured-heading" className="px-4 pb-20">
           <div className="mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[1.75rem]
                           bg-ink px-6 py-12 text-ink-inverted sm:px-12 md:grid-cols-[1.4fr_1fr]">
             <div>
@@ -251,33 +241,12 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* --- free tools --------------------------------------------------- */}
-        <section aria-labelledby="web-heading">
-          <div className="mx-auto max-w-6xl px-4 py-20">
-            <Eyebrow n="03">Free in your browser</Eyebrow>
-            <h2 id="web-heading" className="mt-4 max-w-2xl text-title text-ink">
-              Free to use, no account needed
-            </h2>
-            <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {FREE_TOOLS.map((item) => (
-                <Link key={item.href} href={item.href} className="group block border-t-2 border-ink pt-4">
-                  <p className="flex items-center justify-between gap-2 text-subheading text-ink group-hover:text-accent-ink">
-                    {item.name} <Arrow />
-                  </p>
-                  <p lang="bn" className="text-small text-ink-subtle">{item.nameBn}</p>
-                  <p className="mt-2 text-small text-ink-muted">{item.note}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* --- shop --------------------------------------------------------- */}
         <section aria-labelledby="shop-heading" className="border-t border-border bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-20">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <Eyebrow n="04">Shop</Eyebrow>
+                <Eyebrow n="03">Shop</Eyebrow>
                 <h2 id="shop-heading" className="mt-4 text-title text-ink">Our own ebooks and printables</h2>
                 <p className="mt-3 max-w-xl text-body text-ink-muted">
                   Priced in taka, paid with bKash, Nagad, Rocket or card, and delivered instantly.
@@ -331,7 +300,7 @@ export default async function HomePage() {
             <img src="/about/founder.jpg" alt="" width={900} height={900} loading="lazy"
                  className="h-28 w-28 rounded-full object-cover object-[50%_30%] ring-4 ring-accent/15" />
             <div>
-              <Eyebrow n="05">The founder</Eyebrow>
+              <Eyebrow n="04">The founder</Eyebrow>
               <h2 id="founder-heading" className="mt-3 text-title text-ink">AI expert, app developer</h2>
               <p className="mt-3 max-w-2xl text-body text-ink-muted">
                 Experienced in building apps with AI for Google Play and the App Store,
