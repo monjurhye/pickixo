@@ -139,6 +139,7 @@ export default async function HomePage() {
                                      backdrop-blur-md dark:bg-black/60">
                 <p className="text-subheading font-medium text-ink">Founder, Pickixo</p>
                 <p lang="bn" className="text-small text-ink-muted">নিজের হাতে বানানো, বাংলাদেশ থেকে</p>
+                <p className="text-micro text-ink-subtle">Made by hand, in Bangladesh</p>
               </figcaption>
             </div>
           </figure>
