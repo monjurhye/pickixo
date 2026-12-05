@@ -126,3 +126,7 @@ html.sp-protected .sp-noprint input,html.sp-protected .sp-noprint textarea{-webk
 .sp-sg-note{font-size:13px;opacity:.7;margin:12px 2px 0;line-height:1.55}
 .sp-sg{scroll-margin-top:72px}
 .sp-sg-topics{list-style:disc}
+.sp-sg-qh small{font-weight:400;opacity:.65}
+.sp-sg-sol{margin-top:10px;padding:10px 12px;border-left:3px solid #16A34A;background:#F7FBF8;border-radius:0 10px 10px 0;line-height:1.75}
+.sp-sg-solh{font-weight:700}
+.sp-sg-sol .sp-sg-a{margin-top:4px}

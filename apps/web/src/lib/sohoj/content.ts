@@ -56,7 +56,7 @@ export type ExamKey = 'primaryTeacher' | 'bcs' | 'bank' | 'govtJob' | 'admission
 export type Suggestions = {
   school: { text: string; speech?: string; marks?: string }[];
   beyond: { exam: ExamKey; chance: 'high' | 'medium'; why: string; topics: string[];
-    questions: { text: string; answer: string }[] }[];
+    questions: { text: string; answer: string; solution?: string[] }[] }[];
 };
 
 export type Chapter = {

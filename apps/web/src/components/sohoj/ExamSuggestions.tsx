@@ -43,11 +43,21 @@ export function ExamSuggestions({ s }: { s: Suggestions }) {
               </div>
               <p className="sp-sg-why">{b.why}</p>
               <ul className="sp-sg-topics">{b.topics.map((t) => <li key={t}>{t}</li>)}</ul>
-              <div className="sp-sg-qh">অনুশীলন করো</div>
+              <div className="sp-sg-qh">অনুশীলন করো <small>(প্রশ্নে চাপলে সমাধান দেখবে)</small></div>
               {b.questions.map((q, i) => (
                 <details key={i} className="sp-sg-q">
                   <summary>{q.text}</summary>
-                  <div className="sp-sg-a">উত্তর: {q.answer}</div>
+                  {q.solution?.length ? (
+                    <div className="sp-sg-sol">
+                      {q.solution.map((l, j) => (
+                        <div key={j} className={j === q.solution!.length - 1 ? 'sp-sg-a' : l === 'সমাধান:' ? 'sp-sg-solh' : undefined}>
+                          {l}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="sp-sg-a">উত্তর: {q.answer}</div>
+                  )}
                 </details>
               ))}
             </div>
