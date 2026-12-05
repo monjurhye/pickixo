@@ -24,8 +24,27 @@ export const SITE_NAME = 'Pickixo';
 export const SITE_TAGLINE = 'Apps, games and useful tools from Bangladesh';
 
 export const SITE_DESCRIPTION =
-  'Pickixo makes Android apps and games, free pay-scale and banking ' +
-  'calculators, learning games for children, and a shop of hand-picked products.';
+  'Pickixo is a software studio in Bangladesh that makes iPhone, iPad, Mac ' +
+  'and Android apps, free salary and banking calculators, and সহজ প্রাথমিক, ' +
+  'a Bangla learning site for Class 1–5.';
+
+/**
+ * Profiles that belong to the brand itself (Organization.sameAs): the store
+ * developer pages and the Pickixo-named accounts. Add a new Pickixo page here
+ * (Facebook page, LinkedIn company page, X, YouTube) once it exists.
+ */
+export const ORGANIZATION_PROFILES = [
+  'https://play.google.com/store/apps/dev?id=6091266553355216276',
+  'https://apps.apple.com/developer/id6818552282',
+  'https://www.reddit.com/user/Pickixo/',
+];
+
+/** The founder's own profiles (Person.sameAs), the same ones the footer links. */
+export const FOUNDER_PROFILES = [
+  'https://www.linkedin.com/in/md-monjurul-hye-monjurhye-8a25b2454/',
+  'https://web.facebook.com/mdmonjurulhye',
+  'https://www.instagram.com/monjurhye/',
+];
 
 /** Absolute URL for a site-relative path. Sitemap, canonical and og:url must
  *  all agree, so they all come through this. */
@@ -124,6 +143,7 @@ export function buildMetadata({
 /** Stable @id values so the graph nodes can reference each other. */
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const FOUNDER_ID = `${SITE_URL}/#founder`;
 
 export function organizationSchema() {
   return {
@@ -134,8 +154,45 @@ export function organizationSchema() {
     description: SITE_DESCRIPTION,
     logo: {
       '@type': 'ImageObject',
-      url: absoluteUrl('/icon.svg'),
+      url: absoluteUrl('/logo.png'),
+      width: 512,
+      height: 512,
     },
+    image: absoluteUrl('/logo.png'),
+    alternateName: 'পিকিক্সো',
+    email: 'support@pickixo.com',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Mohanganj, Netrokona',
+      addressCountry: 'BD',
+    },
+    areaServed: 'Worldwide',
+    knowsAbout: [
+      'iOS apps', 'Android apps', 'AI', 'Construction takeoff software',
+      'Bangladesh salary calculator', 'Bangla primary education',
+    ],
+    founder: { '@id': FOUNDER_ID },
+    sameAs: ORGANIZATION_PROFILES,
+  };
+}
+
+/** The founder, shown with photo on the homepage and on /experience. */
+export function founderSchema() {
+  return {
+    '@type': 'Person',
+    '@id': FOUNDER_ID,
+    name: 'Md. Monjurul Hye',
+    alternateName: ['Monjurul Hye', 'মোঃ মনজুরুল হাই'],
+    jobTitle: 'Founder',
+    description:
+      'Founder of Pickixo. Builds iOS and Android apps with AI and makes ' +
+      'Bangla learning products for primary school children.',
+    url: absoluteUrl('/experience'),
+    image: absoluteUrl('/about/founder.jpg'),
+    worksFor: { '@id': ORGANIZATION_ID },
+    nationality: { '@type': 'Country', name: 'Bangladesh' },
+    knowsAbout: ['Artificial intelligence', 'iOS apps', 'Android apps', 'Education'],
+    sameAs: FOUNDER_PROFILES,
   };
 }
 

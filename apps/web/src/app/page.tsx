@@ -5,7 +5,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { getCurrentUser } from '@/lib/session';
 import { BUSINESS, PRODUCTS, formatBdt } from '@/lib/business';
 import {
-  buildMetadata, jsonLd, organizationSchema, websiteSchema,
+  buildMetadata, jsonLd, organizationSchema, founderSchema, websiteSchema,
   SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION,
 } from '@/lib/seo';
 
@@ -91,7 +91,7 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema(), websiteSchema()) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema(), founderSchema(), websiteSchema()) }}
       />
 
       <SiteHeader user={user} />

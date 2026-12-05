@@ -3,7 +3,9 @@ import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { getCurrentUser } from '@/lib/session';
-import { buildMetadata } from '@/lib/seo';
+import {
+  buildMetadata, jsonLd, founderSchema, organizationSchema, absoluteUrl, FOUNDER_ID,
+} from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'My Experience',
@@ -69,6 +71,22 @@ export default async function ExperiencePage() {
     <>
       <SiteHeader user={user} />
       <main id="main">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLd(
+              {
+                '@type': 'ProfilePage',
+                '@id': absoluteUrl('/experience'),
+                url: absoluteUrl('/experience'),
+                name: 'Md. Monjurul Hye: founder of Pickixo',
+                mainEntity: { '@id': FOUNDER_ID },
+              },
+              founderSchema(),
+              organizationSchema(),
+            ),
+          }}
+        />
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:pt-20
                             md:grid-cols-[1fr_1.6fr] md:gap-16">
           <figure className="relative mx-auto w-full max-w-xs md:max-w-none">

@@ -34,6 +34,16 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/api/'],
       },
+      // AI assistants' crawlers, named so it is plain they are welcome: these
+      // decide whether ChatGPT, Gemini, Perplexity and Claude can cite Pickixo.
+      {
+        userAgent: [
+          'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'Google-Extended',
+          'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Applebot-Extended', 'Bingbot',
+        ],
+        allow: '/',
+        disallow: ['/api/'],
+      },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
