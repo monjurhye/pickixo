@@ -7,14 +7,22 @@ import { Logo } from '@/components/Logo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { SearchBox } from '@/components/layout/SearchBox';
 import { Button } from '@/components/ui/Button';
-import { PRIMARY_NAV, SUBMENUS, submenuHref } from '@/lib/verticals';
+import { HEADER_NAV, needsPlainAnchor, type NavLink } from '@/lib/nav';
 import type { User } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { IS_STATIC_SITE } from '@/lib/static-site';
 
-/** The product-picks shop is its own site. The old /pay/shop path 404s on the
- *  static site, so the link goes straight there. */
-const SHOP_HREF = '/shop';
+/** A menu link: next/link where it can, a plain <a> for non-ASCII or other-site paths. */
+function NavAnchor({ item, className, onClick, children, ...rest }: {
+  item: NavLink; className: string; onClick?: () => void; children: React.ReactNode;
+  'aria-current'?: 'page';
+}) {
+  return needsPlainAnchor(item.href) ? (
+    <a href={item.href} className={className} onClick={onClick} {...rest}>{children}</a>
+  ) : (
+    <Link href={item.href} className={className} onClick={onClick} {...rest}>{children}</Link>
+  );
+}
 
 /**
  * The one header, on every page (§6): the user should always know where they
@@ -43,12 +51,12 @@ export function SiteHeader({ user }: { user: User | null }) {
         <Logo />
 
         <nav aria-label="Sections" className="hidden md:flex md:items-center md:gap-1">
-          {PRIMARY_NAV.map((v) => {
-            const active = pathname.startsWith(`/${v.slug}`);
-            const sub = SUBMENUS[v.slug];
+          {HEADER_NAV.map((v) => {
+            const active = v.href === '/' ? pathname === '/' : pathname.startsWith(v.href);
+            const sub = v.sub;
             const link = (
-              <Link
-                href={`/${v.slug}`}
+              <NavAnchor
+                item={v}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'inline-flex items-center gap-1 whitespace-nowrap rounded-control px-2 py-1.5 text-small font-medium transition-colors lg:px-3',
@@ -70,34 +78,34 @@ export function SiteHeader({ user }: { user: User | null }) {
                     />
                   </svg>
                 ) : null}
-              </Link>
+              </NavAnchor>
             );
 
-            if (!sub) return <span key={v.slug}>{link}</span>;
+            if (!sub) return <span key={v.href}>{link}</span>;
 
             // CSS-only dropdown: opens on hover and on keyboard focus, and the
-            // parent link still goes to the section page, which lists the same
-            // entries — that is the route for touch devices with no hover.
+            // parent link still goes to the section page — the route for
+            // touch devices with no hover.
             return (
-              <div key={v.slug} className="group relative">
+              <div key={v.href} className="group relative">
                 {link}
                 <div
-                  className="invisible absolute left-0 top-full z-50 w-64 pt-1 opacity-0
+                  className="invisible absolute left-0 top-full z-50 w-72 pt-1 opacity-0
                              transition-opacity group-focus-within:visible
                              group-focus-within:opacity-100 group-hover:visible
                              group-hover:opacity-100"
                 >
                   <ul className="rounded-card border border-border bg-surface p-1 shadow-raised">
                     {sub.map((s) => (
-                      <li key={s.slug}>
-                        <Link
-                          href={submenuHref(v.slug, s)}
+                      <li key={s.href}>
+                        <NavAnchor
+                          item={s}
                           className="block rounded-control px-3 py-2 text-small text-ink-muted
                                      hover:bg-surface-sunken hover:text-ink"
                         >
                           <span className="font-medium text-ink">{s.name}</span>
-                          <span className="ml-2 text-ink-subtle">{s.nameBn}</span>
-                        </Link>
+                          {s.nameBn ? <span lang="bn" className="ml-2 text-ink-subtle">{s.nameBn}</span> : null}
+                        </NavAnchor>
                       </li>
                     ))}
                   </ul>
@@ -105,15 +113,6 @@ export function SiteHeader({ user }: { user: User | null }) {
               </div>
             );
           })}
-          {/* Our own ebooks and tools (/shop). A plain anchor keeps it identical in both menus. */}
-          <a
-            href={SHOP_HREF}
-            className="inline-flex items-center whitespace-nowrap rounded-control px-2 py-1.5
-                       text-small font-medium text-ink-muted transition-colors
-                       hover:bg-surface-sunken hover:text-ink lg:px-3"
-          >
-            Shop
-          </a>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
@@ -197,44 +196,35 @@ export function SiteHeader({ user }: { user: User | null }) {
           <div className="space-y-3 px-4 py-4">
             {IS_STATIC_SITE ? null : <SearchBox onNavigate={() => setMobileOpen(false)} />}
             <nav aria-label="Sections" className="grid grid-cols-2 gap-1">
-              {PRIMARY_NAV.map((v) => (
-                <div
-                  key={v.slug}
-                  className={SUBMENUS[v.slug] ? 'col-span-2' : undefined}
-                >
-                  <Link
-                    href={`/${v.slug}`}
+              {HEADER_NAV.map((v) => (
+                <div key={v.href} className={v.sub ? 'col-span-2' : undefined}>
+                  <NavAnchor
+                    item={v}
                     onClick={() => setMobileOpen(false)}
                     className="block rounded-control px-3 py-2 text-body text-ink-muted
                                hover:bg-surface-sunken hover:text-ink"
                   >
                     {v.name}
-                  </Link>
-                  {SUBMENUS[v.slug] ? (
+                    {v.nameBn ? <span lang="bn" className="ml-2 text-small text-ink-subtle">{v.nameBn}</span> : null}
+                  </NavAnchor>
+                  {v.sub ? (
                     <ul className="ml-3 grid grid-cols-2 gap-1 border-l border-border pl-2">
-                      {SUBMENUS[v.slug]!.map((s) => (
-                        <li key={s.slug}>
-                          <Link
-                            href={submenuHref(v.slug, s)}
+                      {v.sub.map((s) => (
+                        <li key={s.href}>
+                          <NavAnchor
+                            item={s}
                             onClick={() => setMobileOpen(false)}
                             className="block rounded-control px-3 py-1.5 text-small text-ink-muted
                                        hover:bg-surface-sunken hover:text-ink"
                           >
                             {s.name}
-                          </Link>
+                          </NavAnchor>
                         </li>
                       ))}
                     </ul>
                   ) : null}
                 </div>
               ))}
-              <a
-                href={SHOP_HREF}
-                className="block rounded-control px-3 py-2 text-body text-ink-muted
-                           hover:bg-surface-sunken hover:text-ink"
-              >
-                Shop
-              </a>
             </nav>
             <div className={cn('flex gap-2 border-t border-border pt-3', IS_STATIC_SITE && 'hidden')}>
               {user ? (

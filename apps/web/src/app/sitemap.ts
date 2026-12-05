@@ -112,7 +112,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     // Company and policy pages. /shop and each product page join once there is
     // something to sell: an empty shop is noindex, and the sitemap must agree.
-    ...['/about', '/our-apps', '/contact', '/terms', '/privacy', '/refund-policy',
+    ...['/about', '/experience', '/our-apps', '/contact', '/terms', '/privacy', '/refund-policy',
         ...(PRODUCTS.length > 0 ? ['/shop', ...PRODUCTS.map((p) => `/shop/${p.slug}`)] : [])].map((path) => ({
       url: absoluteUrl(path),
       changeFrequency: 'monthly' as const,
