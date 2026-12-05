@@ -6,6 +6,7 @@ import {
 } from '@/lib/sohoj/content';
 import { ChapterReader } from '@/components/sohoj/ChapterReader';
 import { Quiz } from '@/components/sohoj/Quiz';
+import { PrintOffer } from '@/components/sohoj/PrintOffer';
 
 /* Plain <a> links: Next 14 client navigation fails on non-ASCII paths
    ("Next-Url" header must be ISO-8859-1) and falls back to a full load anyway. */
@@ -70,6 +71,8 @@ export default function ChapterPage({ params }: P) {
         <h2 className="sp-h2">✏️ কুইজ: নিজে যাচাই করো</h2>
         <Quiz questions={chapter.questions} title={chapter.title} />
       </section>
+
+      <PrintOffer classId={params.classId} />
 
       <nav className="sp-pager" aria-label="অন্য অধ্যায়">
         {prev ? <a href={chapterPath(params.classId, prev.id)}>← {prev.title}</a> : <span />}

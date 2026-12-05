@@ -98,3 +98,6 @@ export const chapterNo = (chapterId: string) => bn(parseInt(chapterId.slice(2), 
 export const classPath = (classId: string) => `${BASE}/${classId}/${BOOK_ID}`;
 export const chapterPath = (classId: string, chapterId: string) =>
   `${classPath(classId)}/${chapterId}`;
+
+/** The paid print copy (whole book of a class, one PDF) on /shop. Price lives in src/data/products.json. */
+export const printShopPath = (classId: string) => `/shop/sohoj-prathomik-${classId}-${BOOK_ID}`;

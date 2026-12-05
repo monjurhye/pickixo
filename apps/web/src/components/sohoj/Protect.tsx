@@ -36,7 +36,7 @@ export function Protect({ children }: { children: ReactNode }) {
   return (
     <>
       <div className="sp-print-note" aria-hidden="true">
-        এই পাতা প্রিন্ট করা যায় না। প্রিন্টযোগ্য কপি (Pickixo জলছাপসহ) শীঘ্রই পাওয়া যাবে।
+        এই পাতা প্রিন্ট করা যায় না। প্রিন্টযোগ্য কপি (Pickixo জলছাপসহ) পাওয়া যাবে pickixo.com/shop-এ।
       </div>
       <div className="sp-noprint">{children}</div>
     </>

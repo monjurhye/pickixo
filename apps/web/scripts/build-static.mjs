@@ -53,6 +53,9 @@ const SERVER_ONLY = [
   // left, and `output: export` refuses a dynamic route with no params. If a
   // live /<section>/<slug> product without its own page is added, drop this.
   'src/app/[vertical]/[slug]',
+  // সহজ প্রাথমিক print copies: only rendered to make the paid PDFs
+  // (scripts/sohoj-print-pdf.mjs). Publishing them would give the book away.
+  'src/app/sohoj-print',
 ];
 
 // The background remover runs in the browser, but its model is an 88 MB file

@@ -4,6 +4,7 @@ import { buildMetadata, breadcrumbSchema, jsonLd } from '@/lib/seo';
 import {
   BASE, CLASS_LABEL, chapterNo, chapterPath, classIds, classPath, getBook,
 } from '@/lib/sohoj/content';
+import { PrintOffer } from '@/components/sohoj/PrintOffer';
 
 /* Plain <a> links: Next 14 client navigation fails on non-ASCII paths
    ("Next-Url" header must be ISO-8859-1) and falls back to a full load anyway. */
@@ -44,6 +45,7 @@ export default function ClassMathPage({ params }: { params: { classId: string } 
         <h1>{book.title}</h1>
         <p>অধ্যায় বেছে নাও। প্রতিটি অধ্যায়ে পড়া, শোনা আর শেষে কুইজ আছে।</p>
       </header>
+      <PrintOffer classId={params.classId} />
       <ol className="sp-list">
         {book.chapters.map((ch) => (
           <li key={ch.id}>

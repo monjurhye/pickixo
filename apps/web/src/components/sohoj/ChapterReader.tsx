@@ -13,9 +13,9 @@ function blockSpeech(b: Block): string {
   return b.speech ?? '';
 }
 
-function BlockView({ b }: { b: Block }) {
+function BlockView({ b, print }: { b: Block; print?: boolean }) {
   const id = `sp-${b.id}`;
-  const spk = b.audio !== false ? <Speak text={blockSpeech(b)} target={id} /> : null;
+  const spk = !print && b.audio !== false ? <Speak text={blockSpeech(b)} target={id} /> : null;
   switch (b.type) {
     case 'heading':
       return <h2 className="sp-h2" id={id}>{b.text}</h2>;
@@ -68,7 +68,7 @@ function BlockView({ b }: { b: Block }) {
       return (
         <figure className="sp-card sp-img" id={id}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, SVG */}
-          <img src={b.file} alt={b.alt} loading="lazy" draggable={false} />
+          <img src={b.file} alt={b.alt} loading={print ? 'eager' : 'lazy'} draggable={false} />
           {b.text ? <figcaption>{b.text}</figcaption> : null}
         </figure>
       );
@@ -77,12 +77,13 @@ function BlockView({ b }: { b: Block }) {
   }
 }
 
-export function ChapterReader({ chapter }: { chapter: Chapter }) {
+/** `print`: the paid print copy (no 🔊 buttons, images loaded at once). */
+export function ChapterReader({ chapter, print }: { chapter: Chapter; print?: boolean }) {
   const all = chapter.blocks.filter((b) => b.audio !== false).map(blockSpeech).filter(Boolean).join(' । ');
   return (
     <div className="sp-reader">
-      <ListenAll text={all} />
-      {chapter.blocks.map((b) => <BlockView key={b.id} b={b} />)}
+      {print ? null : <ListenAll text={all} />}
+      {chapter.blocks.map((b) => <BlockView key={b.id} b={b} print={print} />)}
     </div>
   );
 }

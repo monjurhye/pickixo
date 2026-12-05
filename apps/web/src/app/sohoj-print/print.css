@@ -1,0 +1,78 @@
+/* সহজ প্রাথমিক print copy (A4). Builds on sohoj.css; everything is prefixed sp-. */
+@page{size:A4;margin:16mm 14mm 18mm}
+@page{@bottom-center{content:"সহজ প্রাথমিক · pickixo.com · পাতা " counter(page);font-family:'Noto Sans Bengali',sans-serif;font-size:9pt;color:#6B7280}}
+html,body{background:#fff !important}
+.sp-book{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sp-book .sp-wrap{max-width:none;padding:0}
+
+/* watermark: position:fixed repeats on every printed page */
+.sp-wmark{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}
+.sp-wmark span{transform:rotate(-35deg);font:700 120px/1 'Inter',sans-serif;letter-spacing:8px;color:rgba(31,41,55,.07);white-space:nowrap}
+.sp-wfoot{position:fixed;top:0;right:0;font-size:9pt;color:rgba(31,41,55,.45);z-index:50}
+
+/* cover */
+.sp-cover{height:250mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;break-after:page;border-radius:28px;color:#fff;padding:20mm}
+.sp-cover .sp-brand{font-size:22px;opacity:.95;letter-spacing:1px}
+.sp-cover h1{font-size:54px;margin:14px 0 6px;line-height:1.2}
+.sp-cover h2{font-size:30px;margin:0 0 24px;font-weight:600}
+.sp-cover p{font-size:17px;max-width:120mm;line-height:1.7;opacity:.95;margin:4px 0}
+.sp-cover .sp-site{margin-top:36px;font-weight:700;font-size:20px;background:#fff;color:var(--sp-green);border-radius:999px;padding:8px 22px}
+
+/* contents */
+.sp-toc{break-after:page}
+.sp-toc h2{font-size:28px;color:var(--sp-green)}
+.sp-toc ol{list-style:none;padding:0;margin:0}
+.sp-toc li{display:flex;gap:12px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--sp-line);font-size:17px}
+.sp-toc .sp-num{width:32px;height:32px;font-size:15px}
+.sp-howto{margin-top:22px;font-size:15px;color:var(--sp-muted);line-height:1.8}
+
+/* chapter */
+.sp-chap{break-before:page}
+.sp-book .sp-hero{border-radius:22px;padding:18px 22px}
+.sp-book .sp-card,.sp-book .sp-quiz{box-shadow:none;border:1px solid var(--sp-line)}
+.sp-book .sp-card,.sp-book .sp-colwrap,.sp-book .sp-img,.sp-q,.sp-wm tr{break-inside:avoid}
+.sp-book .sp-h2{break-after:avoid}
+.sp-book .sp-pad,.sp-book .sp-wmh{padding-right:0}
+.sp-book .sp-colwrap{overflow:visible}
+.sp-book .sp-img img{max-width:120mm}
+
+/* worksheet */
+.sp-ws{break-before:page}
+.sp-ws>h2{font-size:24px;color:var(--sp-sky);margin:0 0 4px}
+.sp-ws>p{color:var(--sp-muted);margin:0 0 14px;font-size:15px}
+.sp-q{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--sp-line);font-size:17px;line-height:1.7}
+.sp-qn{flex:none;width:30px;height:30px;border-radius:50%;background:#E0F2FE;color:var(--sp-sky);display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:2px}
+.sp-qb{flex:1}
+.sp-qb p{margin:0;font-weight:600}
+.sp-opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin-top:4px}
+.sp-blank{display:inline-block;min-width:44mm;border-bottom:1.5px dotted #9CA3AF;height:1.2em;vertical-align:bottom;margin-left:6px}
+.sp-tf{margin-top:4px;color:var(--sp-muted)}
+.sp-tf b{display:inline-block;border:1.5px solid #9CA3AF;border-radius:6px;padding:0 10px;margin-right:10px;color:var(--sp-text);font-weight:500}
+.sp-mt2{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;margin-top:6px}
+.sp-mt2 span{border:1px solid var(--sp-line);border-radius:10px;padding:3px 10px}
+.sp-lines{margin-top:6px;height:26mm;background:repeating-linear-gradient(transparent 0 8.4mm,#DCE7F5 8.4mm 8.7mm)}
+
+/* answers */
+.sp-key{break-before:page}
+.sp-key>h2{font-size:20px;color:var(--sp-green);margin:0 0 8px}
+.sp-key ol{list-style:none;padding:0;margin:0;font-size:13.5px;line-height:1.6}
+.sp-key li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;break-inside:avoid;padding:6px 0;border-bottom:1px dashed var(--sp-line)}
+.sp-key li b{color:var(--sp-green)}
+.sp-why{color:var(--sp-muted)}
+.sp-book .sp-key .sp-colwrap{margin:0;padding:2px 10px}
+.sp-book .sp-key .sp-col{font-size:14px;line-height:1.15}
+.sp-book .sp-key .sp-col tr.sp-cr td{font-size:10px}
+
+/* compact print sizes */
+.sp-book .sp-card{font-size:15.5px;line-height:1.6;padding:10px 14px;margin-bottom:8px;border-radius:14px}
+.sp-book .sp-h2{font-size:19px;margin:14px 2px 6px}
+.sp-book .sp-img img{max-height:62mm;width:auto;max-width:100%}
+.sp-book .sp-col{font-size:20px}
+.sp-book .sp-eln{font-size:16px;line-height:28px}
+.sp-book .sp-exam{background:#fff repeating-linear-gradient(#fff 0 27px,#DCE7F5 27px 28px)}
+.sp-q{font-size:15.5px;padding:7px 0}
+.sp-book .sp-wm{font-size:15px}
+.sp-book .sp-wm td{padding:3px 8px}
+.sp-lines{height:20mm}
+
+@media screen{.sp-book{max-width:210mm;margin:0 auto;padding:16mm 14mm}}
