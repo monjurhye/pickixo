@@ -42,4 +42,9 @@ export const APP_STORE_APPS: AppStoreApp[] = [
     name: 'Pickixo Music Player',
     blurb: 'Offline player for the music you own, with a 10-band equalizer and gapless playback.',
   },
+  {
+    id: '6840292965',
+    name: 'PlanTally: PDF Takeoff Measure',
+    blurb: 'Measure PDF construction drawings to scale and turn them into a priced bid, on iPad, iPhone and Mac.',
+  },
 ];

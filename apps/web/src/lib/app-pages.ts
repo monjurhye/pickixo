@@ -863,6 +863,58 @@ export const APP_PAGES: AppPage[] = [
     },
     updated: UPDATED,
   },
+  // ------------------------------------------------------------- PlanTally
+  {
+    path: '/plantally',
+    name: 'PlanTally',
+    storeName: 'PlanTally: PDF Takeoff Measure',
+    lang: 'en',
+    languages: ['en'],
+    title: 'PlanTally: PDF takeoff and estimating app for iPad, iPhone and Mac',
+    description:
+      'PlanTally measures PDF construction drawings to scale (lengths, areas and counts) and turns them '
+      + 'into a priced bid on iPad, iPhone and Mac. One purchase, no subscription, 7-day free trial.',
+    eyebrow: 'iPad, iPhone and Mac app · 7-day free trial',
+    h1: 'PlanTally: PDF takeoff and estimating',
+    lead:
+      'PlanTally is a construction takeoff app for iPad, iPhone and Mac: open your PDF plans, set the scale, '
+      + 'measure lengths, areas and counts, and turn them into a priced bid you can export and send, '
+      + 'with one purchase and no subscription.',
+    appStore: '6840292965',
+    privacy: '/plantally/privacy',
+    support: '/plantally/support',
+    category: 'BusinessApplication',
+    free: false,
+    pricing: 'Free download with every feature for 7 days. PlanTally Pro Lifetime is a one-time purchase (launch price $49.99) that works on iPad, iPhone and Mac. No subscription.',
+    features: [
+      { title: 'Accurate scale', body: 'Architectural, engineering and metric presets, or calibrate with any known dimension. PlanTally reads the scale printed on the sheet and offers it; viewports allow different scales on one sheet. Feet-inches-fractions to 1/16", or metric.' },
+      { title: 'Every takeoff tool', body: 'Length, area, rectangle, arc, angle and count. Snap to the lines and corners of vector PDFs, tap inside a room to fill its area, and use cut-outs, roof pitch, wall height and depth for sloped areas, wall areas and volumes.' },
+      { title: 'Auto Count', body: 'Box one symbol and PlanTally finds the matching symbols on the sheet as a draft you review and accept.' },
+      { title: 'Price your bid', body: 'Groups with material and labor prices, waste % and markup; assemblies with formulas for materials; trade templates for drywall, flooring, roofing, painting and concrete, or your own. USD, CAD and GBP.' },
+      { title: 'Reports and export', body: 'A client report PDF with your logo, company details, totals and notes; a marked-up drawing PDF with a legend; Excel (.xlsx) and CSV.' },
+      { title: 'Work with your plans', body: 'Import PDFs from Files or iCloud Drive, search text across drawings, split view, markup, and compare two revisions of a sheet: removed lines in red, added lines in blue.' },
+    ],
+    notes: [
+      'After the 7-day trial you can still open and view your projects; new measurements, editing and exports need PlanTally Pro Lifetime.',
+      'PlanTally collects no data. Your drawings stay on your device and, if you turn on iCloud sync, in your own iCloud account.',
+    ],
+    faq: [
+      { q: 'What is a good PDF takeoff app for iPad?', a: 'PlanTally is a construction takeoff and estimating app for iPad, iPhone and Mac. It opens PDF plans, sets the scale (or reads the scale printed on the sheet), and measures lengths, areas and counts that you can price, export and send to your client.' },
+      { q: 'Is there a construction takeoff app without a subscription?', a: 'Yes. PlanTally Pro Lifetime is a one-time purchase (launch price $49.99) with no subscription, and the same purchase works on iPad, iPhone and Mac. You can try every feature free for 7 days first.' },
+      { q: 'Can PlanTally count symbols on a drawing automatically?', a: 'Yes. With Auto Count you box one symbol and PlanTally finds the matching symbols on the sheet as a draft that you review and accept.' },
+      { q: 'What can PlanTally export?', a: 'A client report PDF with your logo, company details, totals and notes, a marked-up drawing PDF with your measurements and a legend, and Excel (.xlsx) and CSV files.' },
+      { q: 'Does PlanTally upload my drawings?', a: 'No. PlanTally collects no data. Your drawings stay on your device and, if you turn on iCloud sync, in your own iCloud account.' },
+    ],
+    other: {
+      lang: 'bn',
+      heading: 'বাংলায়',
+      body:
+        'PlanTally iPad, iPhone আর Mac-এর একটি কনস্ট্রাকশন টেকঅফ অ্যাপ। PDF নকশা খুলে স্কেল ঠিক করুন, '
+        + 'দৈর্ঘ্য, ক্ষেত্রফল আর সংখ্যা মাপুন, তারপর দাম বসিয়ে ক্লায়েন্টের জন্য রিপোর্ট, Excel বা CSV বানান। '
+        + '৭ দিন সব ফিচার ফ্রি; তারপর একবারের কেনাকাটা, কোনো সাবস্ক্রিপশন নেই। অ্যাপটি এখন ইংরেজিতে।',
+    },
+    updated: '2026-12-05',
+  },
 ];
 
 export function appPage(path: string): AppPage {

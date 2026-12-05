@@ -7,7 +7,7 @@ import { pageForAppStoreId, pageForPlayId } from '@/lib/app-pages';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Our iPhone and Android apps',
-  description: 'Pickixo apps on the App Store and Google Play — Polyscan, ArchiveX, Khamar Bondhu, ConstructionCalc, Ludo Tiger and more — with each Android app’s privacy policy.',
+  description: 'Pickixo apps on the App Store and Google Play — Polyscan, ArchiveX, Khamar Bondhu, ConstructionCalc, PlanTally, Ludo Tiger and more — with each Android app’s privacy policy.',
   path: '/our-apps',
 });
 
