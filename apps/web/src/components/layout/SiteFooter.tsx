@@ -6,6 +6,7 @@ import { BUSINESS, BUSINESS_NAME } from '@/lib/business';
 const COMPANY = [
   { href: '/about', label: 'About' },
   { href: '/our-apps', label: 'Our Android apps' },
+  { href: '/experience', label: 'My experience' },
   { href: '/contact', label: 'Contact' },
   { href: '/shop', label: 'Shop: ebooks & tools' },
   { href: 'https://shop.pickixo.com', label: 'Amazon finds', external: true },
@@ -83,7 +84,7 @@ export function SiteFooter() {
 
           <FooterList
             title="Sections"
-            items={SHOWN_VERTICALS.map((v) => ({ href: `/${v.slug}`, label: v.name }))}
+            items={SHOWN_VERTICALS.filter((v) => v.slug !== 'banking').map((v) => ({ href: `/${v.slug}`, label: v.name }))}
           />
           <FooterList title="Company" items={COMPANY} />
           <FooterList title="Policies" items={LEGAL} />
