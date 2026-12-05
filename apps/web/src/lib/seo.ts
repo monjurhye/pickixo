@@ -37,6 +37,8 @@ export const ORGANIZATION_PROFILES = [
   'https://play.google.com/store/apps/dev?id=6091266553355216276',
   'https://apps.apple.com/developer/id6818552282',
   'https://www.reddit.com/user/Pickixo/',
+  // the Pickixo Facebook Page, by its permanent id (its @username may still change)
+  'https://www.facebook.com/profile.php?id=61582128087265',
 ];
 
 /** The founder's own profiles (Person.sameAs), the same ones the footer links. */
