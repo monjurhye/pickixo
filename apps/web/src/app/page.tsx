@@ -4,8 +4,6 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { getCurrentUser } from '@/lib/session';
 import { SHOWN_VERTICALS } from '@/lib/verticals';
-import { PLAY_APPS, PLAY_DEVELOPER_URL, playUrl } from '@/lib/play-apps';
-import { pageForPlayId } from '@/lib/app-pages';
 import {
   buildMetadata, jsonLd, organizationSchema, websiteSchema,
   SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION,
@@ -91,85 +89,65 @@ export default async function HomePage() {
 
       <main id="main">
         {/* --- hero ------------------------------------------------------- */}
-        <section className="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:pt-24">
-          <p className="text-small text-ink-muted">Pickixo · Bangladesh</p>
-          <h1 className="mt-5 max-w-4xl text-display text-ink">
-            Small, useful software, made in Bangladesh.
-          </h1>
-          <p className="mt-6 max-w-2xl text-subheading font-normal text-ink-muted">
-            We make Android apps and games, free calculators and learning games
-            that run in the browser, and a shop of hand-picked products.
-          </p>
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:pt-20
+                            lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+          <div>
+            <p className="text-small text-ink-muted">Pickixo · Bangladesh</p>
+            <h1 className="mt-5 text-display text-ink">
+              Small, useful software, made in Bangladesh.
+            </h1>
+            <p className="mt-6 max-w-xl text-subheading font-normal text-ink-muted">
+              Free calculators and learning games that run in the browser, and
+              a shop of our own ebooks and tools.
+            </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a
-              href="#apps"
-              className="inline-flex h-12 items-center gap-2 rounded-control bg-accent px-6
-                         text-subheading font-medium text-white hover:bg-accent-hover"
-            >
-              See our apps <Arrow />
-            </a>
-            <Link
-              href="/pay-scale-2026"
-              className="inline-flex items-center gap-2 text-subheading font-medium text-ink
-                         underline decoration-border-strong underline-offset-4 hover:decoration-accent"
-            >
-              Pay scale 2026 calculator
-            </Link>
-          </div>
-        </section>
-
-        {/* --- android apps ----------------------------------------------- */}
-        <section id="apps" aria-labelledby="apps-heading"
-                 className="scroll-mt-20 border-t border-border">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[1fr_2fr]">
-            <div>
-              <SectionLabel n="01">On Google Play</SectionLabel>
-              <h2 id="apps-heading" className="mt-4 text-title text-ink">Our Android apps</h2>
-              <p className="mt-3 max-w-sm text-body text-ink-muted">
-                Games and everyday tools, most of them in Bangla.
-              </p>
-              <a href={PLAY_DEVELOPER_URL}
-                 className="mt-5 inline-flex items-center gap-1.5 text-small font-medium text-accent-ink hover:underline">
-                All apps on Google Play <Arrow />
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href="#web"
+                className="inline-flex h-12 items-center gap-2 rounded-control bg-accent px-6
+                           text-subheading font-medium text-white hover:bg-accent-hover"
+              >
+                Try it free <Arrow />
               </a>
+              <Link
+                href="/pay-scale-2026"
+                className="inline-flex items-center gap-2 text-subheading font-medium text-ink
+                           underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+              >
+                Pay scale 2026 calculator
+              </Link>
             </div>
-
-            <ol className="divide-y divide-border border-y border-border">
-              {PLAY_APPS.map((app, i) => (
-                <li key={app.id}>
-                  <a
-                    href={pageForPlayId(app.id) ?? playUrl(app.id)}
-                    className="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-3 py-4
-                               hover:bg-surface-sunken/60 sm:px-2"
-                  >
-                    <span className="font-display text-small text-ink-subtle">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span>
-                      <span className="text-subheading text-ink">{app.name}</span>
-                      {app.nameBn ? (
-                        <span lang="bn" className="ml-2 text-small text-ink-muted">{app.nameBn}</span>
-                      ) : null}
-                      <span className="mt-0.5 block text-small text-ink-muted">{app.blurb}</span>
-                    </span>
-                    <span className="flex items-center gap-1 text-micro font-medium text-ink-subtle
-                                     group-hover:text-accent-ink">
-                      <span className="hidden sm:inline">
-                        {pageForPlayId(app.id) ? 'Details' : 'Google Play'}
-                      </span> <Arrow />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
           </div>
+
+          <figure className="relative mx-auto w-full max-w-sm lg:max-w-none">
+            {/* offset accent frame behind the portrait */}
+            <div aria-hidden="true"
+                 className="absolute inset-0 translate-x-4 translate-y-4 rounded-[1.75rem] bg-accent/15
+                            ring-1 ring-accent/30 sm:translate-x-5 sm:translate-y-5" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-border bg-surface
+                            shadow-[0_24px_60px_-24px_rgba(60,30,15,0.35)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/about/founder.jpg"
+                alt="Pickixo's founder"
+                width={900}
+                height={900}
+                fetchPriority="high"
+                className="aspect-[4/5] w-full object-cover object-[50%_30%]"
+              />
+              <figcaption className="absolute inset-x-3 bottom-3 rounded-2xl bg-white/85 px-4 py-3
+                                     backdrop-blur-md dark:bg-black/60">
+                <p className="text-subheading font-medium text-ink">Founder, Pickixo</p>
+                <p lang="bn" className="text-small text-ink-muted">নিজের হাতে বানানো, বাংলাদেশ থেকে</p>
+              </figcaption>
+            </div>
+          </figure>
         </section>
 
         {/* --- in the browser --------------------------------------------- */}
-        <section aria-labelledby="web-heading" className="border-t border-border bg-surface">
+        <section id="web" aria-labelledby="web-heading" className="scroll-mt-20 border-t border-border bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-16">
-            <SectionLabel n="02">In your browser</SectionLabel>
+            <SectionLabel n="01">In your browser</SectionLabel>
             <h2 id="web-heading" className="mt-4 max-w-2xl text-title text-ink">
               Free to use, no account needed
             </h2>
@@ -193,7 +171,7 @@ export default async function HomePage() {
         <section aria-labelledby="shop-heading" className="border-t border-border">
           <div className="mx-auto grid max-w-6xl items-end gap-8 px-4 py-16 md:grid-cols-[2fr_1fr]">
             <div>
-              <SectionLabel n="03">Shop</SectionLabel>
+              <SectionLabel n="02">Shop</SectionLabel>
               <h2 id="shop-heading" className="mt-4 text-title text-ink">Pickixo Shop</h2>
               <p className="mt-3 max-w-xl text-body text-ink-muted">
                 Our own ebooks and tools, written and built by us, priced in taka
@@ -215,7 +193,7 @@ export default async function HomePage() {
         {/* --- everything else -------------------------------------------- */}
         <section aria-labelledby="sections-heading" className="border-t border-border">
           <div className="mx-auto max-w-6xl px-4 py-16">
-            <SectionLabel n="04">Everything on Pickixo</SectionLabel>
+            <SectionLabel n="03">Everything on Pickixo</SectionLabel>
             <h2 id="sections-heading" className="sr-only">Sections</h2>
             <ul className="mt-6 grid gap-x-10 sm:grid-cols-2">
               {SHOWN_VERTICALS.map((v) => (
@@ -236,7 +214,7 @@ export default async function HomePage() {
         {/* --- contact ------------------------------------------------------ */}
         <section className="mx-auto max-w-6xl px-4 pt-4">
           <p className="max-w-2xl font-display text-heading font-normal text-ink">
-            Questions, a bug in one of our apps, or something you wish we made?{' '}
+            Questions, a bug, or something you wish we made?{' '}
             <Link href="/contact" className="text-accent-ink underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
               Write to us
             </Link>.
