@@ -137,9 +137,8 @@ export default async function HomePage() {
               />
               <figcaption className="absolute inset-x-3 bottom-3 rounded-2xl bg-white/85 px-4 py-3
                                      backdrop-blur-md dark:bg-black/60">
-                <p className="text-subheading font-medium text-ink">Founder, Pickixo</p>
-                <p lang="bn" className="text-small text-ink-muted">নিজের হাতে বানানো, বাংলাদেশ থেকে</p>
-                <p className="text-micro text-ink-subtle">Made by hand, in Bangladesh</p>
+                <p className="text-subheading font-medium text-ink">Founder &amp; Developer, Pickixo</p>
+                <p lang="bn" className="text-small text-ink-muted">প্রতিষ্ঠাতা ও ডেভেলপার, Pickixo</p>
               </figcaption>
             </div>
           </figure>
