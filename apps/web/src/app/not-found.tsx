@@ -53,7 +53,7 @@ export default function NotFound() {
         <nav aria-label="Sections" className="mt-10">
           <p className="text-small font-medium text-ink">Or start from a section</p>
           <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {SHOWN_VERTICALS.map((v) => (
+            {SHOWN_VERTICALS.filter((v) => v.slug !== 'banking').map((v) => (
               <li key={v.slug}>
                 <Link
                   href={`/${v.slug}`}
