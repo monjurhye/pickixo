@@ -39,6 +39,27 @@
 .sp-exam:before{content:"";position:absolute;left:20px;top:0;bottom:0;width:2px;background:#F8B4B4}
 .sp-elbl{font-size:14px;font-weight:700;color:var(--sp-orange);margin-bottom:4px}
 .sp-eln{font-size:18px;line-height:32px}
+/* Exam-copy working: "label = value", "=" and digits lined up, a rule over the result (components/sohoj/Ledger.tsx) */
+.sp-lgw{max-width:100%;overflow-x:auto}
+.sp-lg{border-collapse:collapse;font-size:18px;line-height:32px}
+.sp-lg td{padding:0;white-space:nowrap;vertical-align:bottom}
+.sp-lg td.sp-lg-pre{color:var(--sp-orange);font-weight:700;text-align:right;padding-right:6px}
+.sp-lg td.sp-lg-eq{padding:0 6px}
+.sp-lg td.sp-lg-n{text-align:right;padding-left:4px}
+.sp-lg td.sp-lg-u{padding:0 8px 0 3px}
+.sp-lg-d{display:inline-block;min-width:.5em;text-align:center}
+.sp-lg tr.sp-lg-res td:not(.sp-lg-pre){border-top:2px solid var(--sp-text)}
+.sp-lg tr.sp-lg-res td.sp-lg-n,.sp-lg tr.sp-lg-res td.sp-lg-u{font-weight:700;color:var(--sp-green)}
+.sp-dt{position:relative;color:transparent}
+.sp-dt:after{content:'"';position:absolute;left:0;right:0;text-align:center;color:var(--sp-text)}
+/* Phones: the ledger rows need the width more than the box needs its margins */
+@media (max-width:480px){
+  .sp-card.sp-ex{padding:14px 10px}
+  .sp-exam{padding:10px 6px 12px 22px}
+  .sp-exam:before{left:14px}
+  .sp-lg td.sp-lg-eq{padding:0 4px}
+  .sp-lg td.sp-lg-pre{padding-right:4px}
+}
 .sp-ans{background:#E9F7EE;border-radius:14px;padding:8px 12px;font-weight:700;color:var(--sp-green)}
 .sp-img{text-align:center}
 .sp-img img{width:100%;max-width:560px;height:auto;border-radius:14px;display:block;margin:0 auto;pointer-events:none}

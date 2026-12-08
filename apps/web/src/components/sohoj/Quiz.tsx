@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import type { Exam, Question } from '@/lib/sohoj/content';
 import { ColumnCalc } from './ColumnCalc';
+import { Ledger } from './Ledger';
 import { Speak } from './Speak';
 
 const BN = '০১২৩৪৫৬৭৮৯';
@@ -17,7 +18,8 @@ function ExamCard({ exam }: { exam: Exam }) {
       <div className="sp-elbl">📝 পরীক্ষার খাতায় যেভাবে লিখবে</div>
       {exam.lines.map((l, i) => (
         <div key={i}>
-          <div className="sp-eln">{l.text}</div>
+          {l.text ? <div className="sp-eln">{l.text}</div> : null}
+          <Ledger l={l.ledger} />
           <ColumnCalc c={l.column} />
         </div>
       ))}

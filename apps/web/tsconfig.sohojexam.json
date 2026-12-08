@@ -1,0 +1,17 @@
+{
+  // Build config for the সহজ প্রাথমিক exam-copy tests. src/lib/sohoj/examFormat.ts
+  // has no imports, so it compiles to CommonJS and runs under node directly —
+  // see src/data/sohoj-exam/check.mjs.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": ".tmp-sohoj-exam",
+    "rootDir": "src",
+    "incremental": false,
+    "types": []
+  },
+  "include": ["src/lib/sohoj/examFormat.ts"],
+  "exclude": ["node_modules"]
+}
