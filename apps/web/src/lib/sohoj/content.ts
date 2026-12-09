@@ -32,7 +32,7 @@ export type Column = {
 };
 export type LedgerRow = { label: string; work?: string; value: string; unit?: string; values?: string[] };
 export type Ledger = { op: '+' | '-'; rows: LedgerRow[]; total: LedgerRow; carry?: string;
-  cols?: string[]; base?: number };
+  cols?: string[]; base?: number | number[] };
 export type Line = { text: string; speech?: string; column?: Column; ledger?: Ledger };
 export type Exam = { lines: Line[] };
 
