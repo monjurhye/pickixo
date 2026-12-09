@@ -34,7 +34,7 @@ function dittoMask(prev: string[] | null, words: string[]): boolean[] {
 /** Two-unit ledger (টাকা/পয়সা): a header row with the unit names, one value cell per unit. */
 function LedgerMulti({ g }: { g: LedgerT }) {
   const all = [...g.rows, g.total];
-  const w = [0, 1].map((c) => Math.max(...all.map((r) => [...(r.values?.[c] ?? '')].length)));
+  const w = (g.cols ?? []).map((_, c) => Math.max(...all.map((r) => [...(r.values?.[c] ?? '')].length)));
   let prev: string[] | null = null;
   const cells = (r: LedgerT['total']) =>
     (r.values ?? []).map((v, c) => <td key={c} className="sp-v"><Digits v={v} w={w[c] ?? 1} /></td>);
