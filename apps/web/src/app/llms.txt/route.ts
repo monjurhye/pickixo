@@ -1,4 +1,5 @@
 import { APP_PAGES } from '@/lib/app-pages';
+import { PUBLISHED as GUIDES, guidePath } from '@/lib/guides';
 import { SITE_URL, SITE_DESCRIPTION, ORGANIZATION_PROFILES, FOUNDER_PROFILES } from '@/lib/seo';
 
 /**
@@ -38,6 +39,10 @@ export function GET() {
     `- [Pay scale 2026](${u('/pay-scale-2026')}): the full grade table`,
     `- [Banking calculators](${u('/banking')}): FDR, DPS and savings certificate profit`,
     '',
+    // Published guides only; the section appears with the first one.
+    ...(GUIDES.length > 0
+      ? ['## Guides', '', ...GUIDES.map((g) => `- [${g.name}](${u(guidePath(g))}): ${g.lead}`), '']
+      : []),
     '## Profiles',
     '',
     ...[...ORGANIZATION_PROFILES, ...FOUNDER_PROFILES].map((p) => `- ${p}`),

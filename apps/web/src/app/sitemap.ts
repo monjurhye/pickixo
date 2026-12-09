@@ -5,6 +5,7 @@ import { SHOWN_VERTICALS, SUBMENUS } from '@/lib/verticals';
 import { PRODUCTS } from '@/lib/business';
 import { APP_PAGES } from '@/lib/app-pages';
 import { BASE as SOHOJ, chapterPath, classIds, classPath, getBook } from '@/lib/sohoj/content';
+import { PUBLISHED as GUIDES, guidePath } from '@/lib/guides';
 
 type SitemapData = {
   apps: { route: string; updated_at: string; vertical: string }[];
@@ -110,6 +111,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
+    // Guides: published ones only, so drafts never reach the sitemap. The list
+    // page joins with the first published guide, like /shop with its first product.
+    ...(GUIDES.length > 0
+      ? [
+          { url: absoluteUrl('/guides'), changeFrequency: 'weekly' as const, priority: 0.6 },
+          ...GUIDES.map((g) => ({
+            url: absoluteUrl(guidePath(g)),
+            lastModified: new Date(g.updated),
+            changeFrequency: 'monthly' as const,
+            priority: 0.7,
+          })),
+        ]
+      : []),
     // Company and policy pages. /shop and each product page join once there is
     // something to sell: an empty shop is noindex, and the sitemap must agree.
     ...['/about', '/experience', '/our-apps', '/contact', '/terms', '/privacy', '/refund-policy',

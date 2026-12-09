@@ -323,6 +323,29 @@ export function mobileApplicationSchema(app: {
   };
 }
 
+/** Article for a written guide: headline and date exactly as the page shows
+ *  them. Credited to Pickixo, which is who the page says wrote it. */
+export function articleSchema(a: {
+  headline: string;
+  description: string;
+  /** Site-relative path of the guide. */
+  path: string;
+  dateModified: string;
+}) {
+  return {
+    '@type': 'Article',
+    '@id': `${absoluteUrl(a.path)}#article`,
+    headline: a.headline,
+    description: a.description,
+    url: absoluteUrl(a.path),
+    mainEntityOfPage: absoluteUrl(a.path),
+    dateModified: a.dateModified,
+    inLanguage: 'en',
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
 /** FAQPage from the same items the page renders, so markup never says more
  *  than the visitor can read. */
 export function faqSchema(path: string, items: readonly { q: string; a: string }[]) {
