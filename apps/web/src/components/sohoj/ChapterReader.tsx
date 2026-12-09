@@ -1,5 +1,6 @@
 import type { Block, Chapter } from '@/lib/sohoj/content';
 import { ColumnCalc } from './ColumnCalc';
+import { ExamLine } from './Ledger';
 import { ListenAll, Speak } from './Speak';
 
 /** What 🔊 reads for a block: an example reads problem, exam lines, then steps. */
@@ -50,9 +51,7 @@ function BlockView({ b, print }: { b: Block; print?: boolean }) {
             <>
               <div className="sp-exam">
                 <div className="sp-elbl">📝 পরীক্ষার খাতায় যেভাবে লিখবে</div>
-                {b.exam.lines.map((l, i) => (
-                  <div key={i}><div className="sp-eln">{l.text}</div><ColumnCalc c={l.column} /></div>
-                ))}
+                {b.exam.lines.map((l, i) => <ExamLine key={i} l={l} />)}
               </div>
               <div className="sp-lbl sp-mt">👩‍🏫 কীভাবে হলো, বুঝে নিই</div>
             </>

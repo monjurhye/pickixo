@@ -30,7 +30,9 @@ export type Column = {
   borrow?: string[];
   remainder?: string;
 };
-export type Line = { text: string; speech?: string; column?: Column };
+export type LedgerRow = { label: string; work?: string; value: string; unit?: string };
+export type Ledger = { op: '+' | '-'; rows: LedgerRow[]; total: LedgerRow; carry?: string };
+export type Line = { text: string; speech?: string; column?: Column; ledger?: Ledger };
 export type Exam = { lines: Line[] };
 
 export type Block =

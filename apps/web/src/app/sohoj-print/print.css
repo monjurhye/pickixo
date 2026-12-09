@@ -69,6 +69,8 @@ html,body{background:#fff !important}
 .sp-book .sp-img img{max-height:62mm;width:auto;max-width:100%}
 .sp-book .sp-col{font-size:20px}
 .sp-book .sp-eln{font-size:16px;line-height:28px}
+.sp-book .sp-ldg{font-size:16px;line-height:28px}
+.sp-book .sp-ldgwrap{overflow:visible}
 .sp-book .sp-exam{background:#fff repeating-linear-gradient(#fff 0 27px,#DCE7F5 27px 28px)}
 .sp-q{font-size:15.5px;padding:7px 0}
 .sp-book .sp-wm{font-size:15px}
