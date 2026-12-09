@@ -18,6 +18,19 @@ function Digits({ v, w }: { v: string; w: number }) {
   return <>{cells.map((d, k) => <span key={k} className="sp-d">{d.trim() ? d : ' '}</span>)}</>;
 }
 
+/** Ditto only for the words shared at the start and at the end with the row above. */
+function dittoMask(prev: string[] | null, words: string[]): boolean[] {
+  const m = words.map(() => false);
+  if (!prev) return m;
+  let a = 0;
+  while (a < words.length && a < prev.length && words[a] === prev[a]) { m[a] = true; a += 1; }
+  let b = 0;
+  while (b < words.length - a && b < prev.length - a && words[words.length - 1 - b] === prev[prev.length - 1 - b]) {
+    m[words.length - 1 - b] = true; b += 1;
+  }
+  return m.every(Boolean) ? words.map(() => false) : m;
+}
+
 /** Two-unit ledger (টাকা/পয়সা): a header row with the unit names, one value cell per unit. */
 function LedgerMulti({ g }: { g: LedgerT }) {
   const all = [...g.rows, g.total];
@@ -32,14 +45,14 @@ function LedgerMulti({ g }: { g: LedgerT }) {
           <tr className="sp-hd"><td /><td /><td />{(g.cols ?? []).map((c, k) => <td key={k} className="sp-v">{c}</td>)}</tr>
           {g.rows.map((r, i) => {
             const words = r.label.split(/\s+/);
-            const before = prev;
+            const dm = dittoMask(prev, words);
             prev = words;
             return (
               <tr key={i}>
                 <td className="sp-sg">{i === g.rows.length - 1 ? (g.op === '-' ? '(−)' : '(+)') : ''}</td>
                 <td>
                   {words.map((wd, k) => (
-                    <span key={k}>{k ? ' ' : ''}<span className={before && before[k] === wd ? 'sp-w sp-dt' : 'sp-w'}>{wd}</span></span>
+                    <span key={k}>{k ? ' ' : ''}<span className={dm[k] ? 'sp-w sp-dt' : 'sp-w'}>{wd}</span></span>
                   ))}
                 </td>
                 <td>=</td>
@@ -68,7 +81,7 @@ export function Ledger({ g }: { g: LedgerT }) {
           ) : null}
           {g.rows.map((r, i) => {
             const words = r.label.split(/\s+/);
-            const before = prev;
+            const dm = dittoMask(prev, words);
             const sameUnit = i > 0 && !!r.unit && r.unit === prevUnit;
             prev = words; prevUnit = r.unit;
             return (
@@ -76,7 +89,7 @@ export function Ledger({ g }: { g: LedgerT }) {
                 <td className="sp-sg">{i === g.rows.length - 1 ? (g.op === '-' ? '(−)' : '(+)') : ''}</td>
                 <td>
                   {words.map((wd, k) => (
-                    <span key={k}>{k ? ' ' : ''}<span className={before && before[k] === wd ? 'sp-w sp-dt' : 'sp-w'}>{wd}</span></span>
+                    <span key={k}>{k ? ' ' : ''}<span className={dm[k] ? 'sp-w sp-dt' : 'sp-w'}>{wd}</span></span>
                   ))}
                 </td>
                 <td>= {r.work ? `${r.work} =` : ''}</td>
