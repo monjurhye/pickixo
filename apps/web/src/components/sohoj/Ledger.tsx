@@ -18,7 +18,44 @@ function Digits({ v, w }: { v: string; w: number }) {
   return <>{cells.map((d, k) => <span key={k} className="sp-d">{d.trim() ? d : ' '}</span>)}</>;
 }
 
+/** Two-unit ledger (টাকা/পয়সা): a header row with the unit names, one value cell per unit. */
+function LedgerMulti({ g }: { g: LedgerT }) {
+  const all = [...g.rows, g.total];
+  const w = [0, 1].map((c) => Math.max(...all.map((r) => [...(r.values?.[c] ?? '')].length)));
+  let prev: string[] | null = null;
+  const cells = (r: LedgerT['total']) =>
+    (r.values ?? []).map((v, c) => <td key={c} className="sp-v"><Digits v={v} w={w[c] ?? 1} /></td>);
+  return (
+    <div className="sp-ldgwrap">
+      <table className="sp-ldg">
+        <tbody>
+          <tr className="sp-hd"><td /><td /><td />{(g.cols ?? []).map((c, k) => <td key={k} className="sp-v">{c}</td>)}</tr>
+          {g.rows.map((r, i) => {
+            const words = r.label.split(/\s+/);
+            const before = prev;
+            prev = words;
+            return (
+              <tr key={i}>
+                <td className="sp-sg">{i === g.rows.length - 1 ? (g.op === '-' ? '(−)' : '(+)') : ''}</td>
+                <td>
+                  {words.map((wd, k) => (
+                    <span key={k}>{k ? ' ' : ''}<span className={before && before[k] === wd ? 'sp-w sp-dt' : 'sp-w'}>{wd}</span></span>
+                  ))}
+                </td>
+                <td>=</td>
+                {cells(r)}
+              </tr>
+            );
+          })}
+          <tr className="sp-tot"><td /><td>{g.total.label}</td><td>=</td>{cells(g.total)}</tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function Ledger({ g }: { g: LedgerT }) {
+  if (g.cols) return <LedgerMulti g={g} />;
   const w = Math.max(...[...g.rows.map((r) => r.value), g.total.value, g.carry ?? ''].map((v) => [...v].length));
   let prev: string[] | null = null;
   let prevUnit: string | undefined;
