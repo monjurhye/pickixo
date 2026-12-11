@@ -23,6 +23,7 @@ export function GET() {
     `- [About Pickixo](${u('/about')}): what Pickixo is and who runs it`,
     `- [Founder: Md. Monjurul Hye](${u('/experience')}): AI, Android and iOS apps, education products`,
     `- [All apps](${u('/our-apps')}): every Pickixo app on Google Play and the App Store`,
+    '- [Pickixo Guides](https://guides.pickixo.com/): practical guides to each Pickixo app, one a day (its own llms.txt: https://guides.pickixo.com/llms.txt)',
     '',
     '## Apps',
     '',
