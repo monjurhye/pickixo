@@ -26,6 +26,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setPageLangs } from './set-page-lang.mjs';
 
 const webRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const log = (message) => console.log(`[static] ${message}`);
@@ -121,5 +122,10 @@ if (tooBig.length > 0) {
   for (const file of tooBig) console.error(`[static]   ${file}`);
   process.exit(1);
 }
+
+// --- 5. page language --------------------------------------------------------
+// The root layout says lang="en" everywhere; Bangla pages are relabelled here.
+const bnPages = setPageLangs(out);
+log(`lang="bn" set on ${bnPages} Bangla pages`);
 
 log(`done: ${pages} pages in out/`);
