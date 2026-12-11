@@ -9,6 +9,7 @@ import { apiFetchOrNull, type AppSummary } from '@/lib/api';
 import { getCurrentUser } from '@/lib/session';
 import { SHOWN_VERTICALS, SUBMENUS, getVertical, isVertical, submenuHref } from '@/lib/verticals';
 import { buildMetadata, jsonLd, breadcrumbSchema } from '@/lib/seo';
+import { verticalHasContent } from '@/lib/listing-content';
 
 /**
  * One listing page serving all seven sections, driven by the registry.
@@ -31,6 +32,8 @@ export async function generateMetadata(
     title: `${vertical.name} — ${vertical.tagline}`,
     description: vertical.description,
     path: `/${vertical.slug}`,
+    // A section whose every entry is empty is noindex (lib/listing-content.ts).
+    index: await verticalHasContent(vertical.slug),
   });
 }
 

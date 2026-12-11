@@ -5,7 +5,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { AppCard } from '@/components/apps/AppCard';
 import { EmptyState } from '@/components/ui/States';
-import { apiFetchOrNull, type AppSummary } from '@/lib/api';
+import { subMenuApps } from '@/lib/listing-content';
 import { getCurrentUser } from '@/lib/session';
 import { SUBMENUS, getSubMenu, getVertical, submenuHref } from '@/lib/verticals';
 import { buildMetadata, jsonLd, breadcrumbSchema } from '@/lib/seo';
@@ -19,14 +19,17 @@ import { buildMetadata, jsonLd, breadcrumbSchema } from '@/lib/seo';
  * /banking/<app-slug> free for the generic app page.
  */
 
-export function subMenuMetadata(vertical: string, slug: string): Metadata {
+export async function subMenuMetadata(vertical: string, slug: string): Promise<Metadata> {
   const parent = getVertical(vertical);
   const sub = getSubMenu(vertical, slug);
   if (!parent || !sub) return {};
+  // Empty listing: noindex until something is in it (lib/listing-content.ts).
+  const apps = await subMenuApps(parent.slug, sub.slug);
   return buildMetadata({
     title: `${sub.name} — ${parent.name}`,
     description: sub.description,
     path: `/${parent.slug}/${sub.slug}`,
+    index: apps === null || apps.length > 0,
   });
 }
 
@@ -39,10 +42,7 @@ export async function SubMenuPage(
 
   const [user, apps] = await Promise.all([
     getCurrentUser(),
-    apiFetchOrNull<AppSummary[]>(
-      `/apps?vertical=${parent.slug}&category=${sub.slug}&limit=100`,
-      { revalidate: 300 },
-    ),
+    subMenuApps(parent.slug, sub.slug),
   ]);
 
   const list = apps ?? [];

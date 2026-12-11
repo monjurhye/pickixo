@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { apiFetchOrNull } from '@/lib/api';
 import { SITE_URL, absoluteUrl } from '@/lib/seo';
 import { SHOWN_VERTICALS, SUBMENUS } from '@/lib/verticals';
+import { subMenuHasContent, verticalHasContent } from '@/lib/listing-content';
 import { PRODUCTS } from '@/lib/business';
 import { APP_PAGES } from '@/lib/app-pages';
 import { BASE as SOHOJ, chapterPath, classIds, classPath, getBook } from '@/lib/sohoj/content';
@@ -54,6 +55,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     revalidate: 3600,
   });
 
+  // Empty listings are noindex, so they stay out of here too: the sitemap
+  // and the robots meta must agree (lib/listing-content.ts).
+  const verticals = (
+    await Promise.all(SHOWN_VERTICALS.map(async (v) => ((await verticalHasContent(v.slug)) ? v : null)))
+  ).filter((v): v is (typeof SHOWN_VERTICALS)[number] => v !== null);
+  const subMenus = (
+    await Promise.all(
+      Object.entries(SUBMENUS).flatMap(([vertical, items]) =>
+        (items ?? []).filter((s) => !s.href).map(async (s) =>
+          ((await subMenuHasContent(vertical, s.slug)) ? { vertical, slug: s.slug } : null)),
+      ),
+    )
+  ).filter((s): s is { vertical: string; slug: string } => s !== null);
+
   const siteChanged = data?.lastmod?.site;
   const perVertical = data?.lastmod?.verticals ?? {};
 
@@ -64,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
       ...(siteChanged ? { lastModified: new Date(siteChanged) } : {}),
     },
-    ...SHOWN_VERTICALS.map((v) => {
+    ...verticals.map((v) => {
       const changed = perVertical[v.slug];
       return {
         url: absoluteUrl(`/${v.slug}`),
@@ -75,13 +90,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...(changed ? { lastModified: new Date(changed) } : {}),
       };
     }),
-    ...Object.entries(SUBMENUS).flatMap(([vertical, items]) =>
-      (items ?? []).filter((s) => !s.href).map((s) => ({
-        url: absoluteUrl(`/${vertical}/${s.slug}`),
-        changeFrequency: 'weekly' as const,
-        priority: 0.5,
-      })),
-    ),
+    ...subMenus.map((s) => ({
+      url: absoluteUrl(`/${s.vertical}/${s.slug}`),
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
+    })),
     // The pay-scale section is not in the product registry: it is static pages
     // built from a gazette rather than a registered app, so it is listed from
     // code. lastModified is the gazette date, which is genuinely when this
