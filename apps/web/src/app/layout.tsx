@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Fraunces, Inter, Noto_Sans_Bengali } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { LangSync } from '@/components/LangSync';
 import { SITE_URL, SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION } from '@/lib/seo';
 
 const inter = Inter({
@@ -92,6 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     font-sans text-body text-ink antialiased`}
       >
         <ThemeProvider>{children}</ThemeProvider>
+        <LangSync />
       </body>
     </html>
   );

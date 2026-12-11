@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { IS_STATIC_SITE } from './static-site';
+import { BUSINESS } from './business';
 
 /**
  * One place that decides what every page tells a search engine.
@@ -162,12 +163,27 @@ export function organizationSchema() {
     },
     image: absoluteUrl('/logo.png'),
     alternateName: 'পিকিক্সো',
-    email: 'support@pickixo.com',
+    email: BUSINESS.email,
+    ...(BUSINESS.phone ? { telephone: BUSINESS.phone } : {}),
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Mohanganj, Netrokona',
+      streetAddress: 'Tengaora',
+      addressLocality: 'Mohanganj',
+      addressRegion: 'Netrokona',
+      postalCode: '2446',
       addressCountry: 'BD',
     },
+    // The trade licence is the registration a buyer or a payment gateway can
+    // check; stated as an identifier so it reads as a fact, not a slogan.
+    ...(BUSINESS.tradeLicenceNo
+      ? {
+          identifier: {
+            '@type': 'PropertyValue',
+            propertyID: 'Bangladesh trade licence',
+            value: BUSINESS.tradeLicenceNo,
+          },
+        }
+      : {}),
     areaServed: 'Worldwide',
     knowsAbout: [
       'iOS apps', 'Android apps', 'AI', 'Construction takeoff software',
@@ -206,7 +222,7 @@ export function websiteSchema() {
     url: `${SITE_URL}/`,
     description: SITE_DESCRIPTION,
     publisher: { '@id': ORGANIZATION_ID },
-    inLanguage: 'en',
+    inLanguage: ['en', 'bn'],
     // Declared because the site really does have a working search at /search
     // that accepts this parameter. It is not decoration — which is also why the
     // static site, which has no search, does not declare it.
