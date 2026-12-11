@@ -91,7 +91,7 @@ export default function AboutPage() {
         <li><strong>iOS apps</strong> on the App Store — <Link href="/plantally">PlanTally</Link>, <Link href="/polyscan">Polyscan</Link>, <Link href="/archivex">ArchiveX</Link>, <Link href="/constructioncalc">ConstructionCalc</Link>, <Link href="/khamar-bondhu">Khamar Bondhu</Link> and <Link href="/music-player">Music Player</Link>.</li>
         <li><strong>Android apps and games</strong> on Google Play — <Link href="/our-apps">see the list</Link>.</li>
         <li><strong>সহজ প্রাথমিক</strong> — free Bangla lessons, worked math solutions and exam suggestions for Class 1–5, at <Link href="/সহজ-প্রাথমিক">pickixo.com/সহজ-প্রাথমিক</Link>.</li>
-        <li><strong>Free tools in the browser</strong> — the 2026 pay-scale and salary calculators, banking calculators, and learning games for young children and Class 2.</li>
+        <li><strong>Free tools in the browser</strong> — the 2026 pay-scale and salary calculators, and learning games for young children and Class 2.</li>
         <li><strong>Digital products</strong> — listed with their prices in the <Link href="/shop">shop</Link>.</li>
         <li><strong>Pickixo Shop</strong> — hand-picked products at <a href="https://shop.pickixo.com">shop.pickixo.com</a>, bought on Amazon.</li>
       </ul>
