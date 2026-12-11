@@ -46,5 +46,6 @@ export const HEADER_NAV: NavItem[] = [
       { name: 'Amazon finds', nameBn: 'অ্যামাজন পণ্য', href: 'https://shop.pickixo.com' },
     ],
   },
+  { name: 'App Guides', nameBn: 'অ্যাপ গাইড', href: 'https://guides.pickixo.com' },
   { name: 'My Experience', nameBn: 'আমার অভিজ্ঞতা', href: '/experience' },
 ];
