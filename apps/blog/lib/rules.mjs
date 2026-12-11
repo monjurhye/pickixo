@@ -14,7 +14,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const BLOCKS = new Set(['p', 'h2', 'h3', 'list', 'steps', 'note']);
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 export const ALLOWED_LINK =
-  /^(\/[a-z0-9-]*\/?$|https:\/\/(pickixo\.com|blog\.pickixo\.com|play\.google\.com|apps\.apple\.com)\/)/;
+  /^(\/[a-z0-9-]*\/?$|https:\/\/(pickixo\.com|guides\.pickixo\.com|play\.google\.com|apps\.apple\.com)\/)/;
 
 /** Today's date in Bangladesh, where posts are written and dated. */
 export function todayBd() {
@@ -96,7 +96,7 @@ export function loadPosts(apps) {
       const text = blockText(b);
       total += words(text);
       for (const m of text.matchAll(LINK)) {
-        if (!ALLOWED_LINK.test(m[2])) bad(`link "${m[2]}" is not allowed (pickixo.com, blog.pickixo.com and the app stores only)`);
+        if (!ALLOWED_LINK.test(m[2])) bad(`link "${m[2]}" is not allowed (pickixo.com, guides.pickixo.com and the app stores only)`);
       }
     }
     if (h2 < 2) bad('needs at least 2 h2 headings');

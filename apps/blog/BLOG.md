@@ -1,4 +1,4 @@
-# blog.pickixo.com — how a post is written
+# guides.pickixo.com — how a post is written
 
 One post a day about one Pickixo app. Written by Claude from a scheduled task,
 no API keys. Each post answers one real question a person types into Google or
@@ -16,7 +16,7 @@ asks ChatGPT, so that search engines and AI answers quote it.
 
 Cloudflare Pages project for the blog: root `apps/blog`, build command
 `node build.mjs`, output `dist`, production branch `static-site`, custom domain
-`blog.pickixo.com`. A push to `static-site` deploys it.
+`guides.pickixo.com`. A push to `static-site` deploys it.
 
 ## The daily routine
 
@@ -47,7 +47,7 @@ Cloudflare Pages project for the blog: root `apps/blog`, build command
   returns or rates, never tell someone a message is safe. Point to a vet,
   the bank, or the official helpline.
 - **No other brands run down.** Comparisons only on facts.
-- **Links** only to pickixo.com, blog.pickixo.com and the two app stores,
+- **Links** only to pickixo.com, guides.pickixo.com and the two app stores,
   written as `[words](url)`. Link the app page once in the body.
 - **One post a day.** Never publish two on one date.
 

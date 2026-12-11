@@ -1,5 +1,5 @@
 /**
- * Builds blog.pickixo.com into dist/: plain HTML files, no framework, no API.
+ * Builds guides.pickixo.com (Pickixo Guides) into dist/: plain HTML files, no framework, no API.
  *
  *   node apps/blog/build.mjs
  *
@@ -11,7 +11,7 @@ import { mkdirSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadApps, loadPosts, todayBd, ALLOWED_LINK } from './lib/rules.mjs';
 
-const SITE = 'https://blog.pickixo.com';
+const SITE = 'https://guides.pickixo.com';
 const MAIN = 'https://pickixo.com';
 const OUT = join(ROOT, 'dist');
 const ORG_ID = `${MAIN}/#organization`;
@@ -103,7 +103,7 @@ function page({ lang, title, description, path, head = '', body, schema, index =
 <link rel="canonical" href="${url}">
 <meta name="robots" content="${index ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'}">
 <meta property="og:type" content="${type}">
-<meta property="og:site_name" content="Pickixo Blog">
+<meta property="og:site_name" content="Pickixo Guides">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
@@ -111,7 +111,7 @@ function page({ lang, title, description, path, head = '', body, schema, index =
 <meta property="og:locale" content="${lang === 'bn' ? 'bn_BD' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 ${extraMeta}
-<link rel="alternate" type="application/rss+xml" title="Pickixo Blog" href="${SITE}/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Pickixo Guides" href="${SITE}/feed.xml">
 <link rel="icon" href="${MAIN}/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
@@ -120,7 +120,7 @@ ${schema ? `<script type="application/ld+json">${ld(schema)}</script>` : ''}
 ${head}
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="${SITE}/">Pickixo <span>Blog</span></a>
+<header class="site"><div class="wrap"><a class="brand" href="${SITE}/">Pickixo <span>Guides</span></a>
 <nav class="top"><a href="${MAIN}/our-apps">Apps</a><a href="${MAIN}/">pickixo.com</a></nav></div></header>
 <main id="main" class="wrap">
 ${body}
@@ -186,7 +186,7 @@ for (const p of posts) {
       publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'Pickixo', url: `${MAIN}/` },
       about: { '@type': 'MobileApplication', '@id': `${app.url}#app`, name: app.storeName, url: app.url },
     },
-    breadcrumb([{ name: 'Pickixo Blog', url: `${SITE}/` }, { name: p.title, url }]),
+    breadcrumb([{ name: 'Pickixo Guides', url: `${SITE}/` }, { name: p.title, url }]),
     {
       '@type': 'FAQPage',
       '@id': `${url}#faq`,
@@ -215,7 +215,7 @@ ${p.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}
 ${related.length ? `<h2>${t.more}</h2><ul>${related.map((q) => `<li><a href="${postUrl(q)}">${esc(q.title)}</a></li>`).join('')}</ul>` : ''}
 </article>`;
   write(`${p.slug}/index.html`, page({
-    lang: p.lang, title: `${p.title} · Pickixo Blog`, description: p.description, path: `/${p.slug}/`,
+    lang: p.lang, title: `${p.title} · Pickixo Guides`, description: p.description, path: `/${p.slug}/`,
     body, schema, type: 'article',
     extraMeta: `<meta property="article:published_time" content="${p.published}"><meta property="article:modified_time" content="${p.updated}">`,
   }));
@@ -228,10 +228,10 @@ for (const app of appsWithPosts) {
   const t = UI[app.lang];
   write(`app/${app.slug}/index.html`, page({
     lang: app.lang,
-    title: `${app.name}: guides and answers · Pickixo Blog`,
+    title: `${app.name}: guides and answers · Pickixo Guides`,
     description: `${app.description}`.slice(0, 160),
     path: `/app/${app.slug}/`,
-    schema: [breadcrumb([{ name: 'Pickixo Blog', url: `${SITE}/` }, { name: app.name, url: `${SITE}/app/${app.slug}/` }])],
+    schema: [breadcrumb([{ name: 'Pickixo Guides', url: `${SITE}/` }, { name: app.name, url: `${SITE}/app/${app.slug}/` }])],
     body: `<div class="head"><p class="eyebrow"><a href="${SITE}/">${t.all}</a></p>
 <h1>${esc(app.name)}</h1><p class="lead">${esc(app.lead)}</p>
 <p class="meta"><a href="${app.url}">${t.seeApp} →</a></p></div>
@@ -242,16 +242,16 @@ for (const app of appsWithPosts) {
 // home
 write('index.html', page({
   lang: 'en',
-  title: 'Pickixo Blog: guides to Pickixo apps',
+  title: 'Pickixo Guides: guides to Pickixo apps',
   description: 'Short, practical guides to Pickixo apps (pathik, Khamar Bondhu, Polyscan, PlanTally and more), one a day, from the person who builds them.',
   path: '/',
   index: posts.length > 0,
   schema: [{
-    '@type': 'Blog', '@id': `${SITE}/#blog`, name: 'Pickixo Blog', url: `${SITE}/`, inLanguage: ['en', 'bn'],
+    '@type': 'Blog', '@id': `${SITE}/#blog`, name: 'Pickixo Guides', url: `${SITE}/`, inLanguage: ['en', 'bn'],
     publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'Pickixo', url: `${MAIN}/` },
     blogPost: posts.slice(0, 20).map((p) => ({ '@id': `${postUrl(p)}#post` })),
   }],
-  body: `<div class="head"><p class="eyebrow">Pickixo Blog · ব্লগ</p>
+  body: `<div class="head"><p class="eyebrow">Pickixo Guides · ব্লগ</p>
 <h1>Guides to Pickixo apps</h1>
 <p class="lead">Short, practical guides to our apps, one a day, written by the person who builds them.</p>
 <p class="lead" lang="bn">আমাদের অ্যাপগুলো কীভাবে আরও ভালোভাবে ব্যবহার করবেন, প্রতিদিন একটা ছোট গাইড।</p>
@@ -261,7 +261,7 @@ ${posts.length ? `<ul class="posts">${posts.map(listItem).join('')}</ul>` : '<p>
 }));
 
 write('404.html', page({
-  lang: 'en', title: 'Not found · Pickixo Blog', description: 'This page does not exist.', path: '/404', index: false,
+  lang: 'en', title: 'Not found · Pickixo Guides', description: 'This page does not exist.', path: '/404', index: false,
   body: `<div class="head"><h1>Page not found</h1><p class="lead"><a href="${SITE}/">See all posts</a></p></div>`,
 }));
 
@@ -279,12 +279,12 @@ ${urls.map((u) => `<url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>Pickixo Blog</title><link>${SITE}/</link><description>Guides to Pickixo apps</description>
+<title>Pickixo Guides</title><link>${SITE}/</link><description>Guides to Pickixo apps</description>
 ${posts.slice(0, 30).map((p) => `<item><title>${esc(p.title)}</title><link>${postUrl(p)}</link><guid>${postUrl(p)}</guid><pubDate>${new Date(`${p.published}T03:00:00Z`).toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n')}
 </channel></rss>
 `);
 write('llms.txt', [
-  '# Pickixo Blog',
+  '# Pickixo Guides',
   '',
   '> Practical guides to the apps made by Pickixo, a software studio in Bangladesh. Posts are in Bangla or English, matching the app.',
   '',
