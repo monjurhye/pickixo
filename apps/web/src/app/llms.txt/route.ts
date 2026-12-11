@@ -36,7 +36,6 @@ export function GET() {
     '',
     `- [Bangladesh govt salary calculator 2026](${u('/govt-salary-calculator-bangladesh')}): salary by grade under the 2026 pay scale`,
     `- [Pay scale 2026](${u('/pay-scale-2026')}): the full grade table`,
-    `- [Banking calculators](${u('/banking')}): FDR, DPS and savings certificate profit`,
     '',
     '## Profiles',
     '',
