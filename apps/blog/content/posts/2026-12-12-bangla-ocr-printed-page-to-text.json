@@ -1,0 +1,48 @@
+{
+  "slug": "bangla-ocr-printed-page-to-text",
+  "topic": "polyscan-bangla-ocr",
+  "app": "polyscan",
+  "lang": "en",
+  "title": "How to turn a printed Bangla page into copyable text on your phone",
+  "description": "Scan a printed Bangla page with Polyscan, read it with on-phone Bangla OCR, then copy the text or share it as a searchable PDF or Word file. Offline, no account.",
+  "published": "2026-12-12",
+  "updated": "2026-12-12",
+  "lead": "To turn a printed Bangla page into text you can copy, scan it with a phone app that has Bangla OCR, such as Polyscan: pick Bangla (and English, for mixed pages) as the recognition language, scan the page, and the app reads it on your phone so you can copy the text or share it as a searchable PDF, Word file or plain text.",
+  "body": [
+    { "type": "h2", "text": "What Bangla OCR does, and why it has to run on your phone" },
+    { "type": "p", "text": "OCR (optical character recognition) looks at a photo of a page and works out which letters are printed on it. A plain photo of a page is just pixels: you cannot search it, copy a sentence out of it or paste it into a message. After OCR, the same page becomes real text. For Bangla this matters a lot, because retyping a page of Bangla by hand on a phone keyboard is slow, and conjunct letters are easy to get wrong." },
+    { "type": "p", "text": "I built Polyscan so that this happens on the phone itself. It reads text in 122 languages, including Bangla (Bengali), Hindi, Arabic and English, and it does not upload your pages anywhere. There is no account to create, and your scans and the recognized text stay on your phone. That is useful for documents you would rather not send to a server, such as letters, certificates or office papers. You can read more on the [Polyscan page](https://pickixo.com/polyscan)." },
+    { "type": "h2", "text": "Step by step: from paper to copyable Bangla text" },
+    { "type": "steps", "items": [
+      "Install Polyscan from Google Play (Android) or the App Store (iPhone) and open it. It does not ask you to sign up.",
+      "Choose the text recognition language. English is built in; Bangla is a small one-time download. If the page mixes Bangla and English, pick both.",
+      "Tap Scan and hold your phone over the page. The scanner finds the edges of the page, straightens it and crops it for you. You can add more pages to the same document, or import a picture you already took.",
+      "If a page needs it, tidy it up: rotate it, delete or add pages, and pick color, grayscale, black and white or original for each page.",
+      "Let Polyscan read the text. It runs on your phone, so after the Bangla language pack is downloaded this works without an internet connection.",
+      "Copy what you need, or share the document as plain text, an editable Word (.docx) file, a searchable PDF or JPG images."
+    ] },
+    { "type": "p", "text": "Which output to choose depends on what you will do next. Plain text is the quickest if you only want to paste a paragraph into a chat or an email. A Word file is better if you want to edit the page and keep working on it. A searchable PDF keeps the page exactly as it looks, with an invisible text layer underneath, so you can still select and search the words in any PDF viewer." },
+    { "type": "h2", "text": "Getting the best result from a Bangla page" },
+    { "type": "p", "text": "OCR is only as good as the picture it reads. A few habits make a real difference, and none of them need extra tools:" },
+    { "type": "list", "items": [
+      "Use printed pages. Polyscan is built for printed text and does not read handwriting reliably.",
+      "Pick both Bangla and English when a page has English words, numbers or names in it, so each part is read in the right script.",
+      "Lay the page flat in good, even light and keep the whole page inside the frame, so the scanner can find all four edges.",
+      "Try black and white or grayscale for faded or yellowed paper; a cleaner page is easier to read.",
+      "Scan a multi-page document into one file, so you can search the whole thing later instead of hunting through separate photos."
+    ] },
+    { "type": "p", "text": "Once your pages are scanned, you do not have to remember where a document is. Polyscan can search your scans by title or by the text inside them, so typing a Bangla or English word you remember from the page brings the document back." },
+    { "type": "note", "text": "OCR is not perfect. Printed text reads best, handwriting is not read reliably, and any page can come back with a wrong letter or digit. Always check important numbers, such as amounts and account numbers, against the original paper before you use them. On Android, the Scan button needs Google Play services; importing pictures works without it." },
+    { "type": "h2", "text": "What it costs, and what needs the internet" },
+    { "type": "p", "text": "Every feature and every language in Polyscan is free, with no scan limit and no watermark on your files. The free version shows ads, and a single optional one-time purchase removes them. There is no subscription." },
+    { "type": "p", "text": "The internet is used only to download the languages you choose and to show ads. Scanning and text recognition themselves run on your phone, and your scans are never uploaded. So you can download the Bangla pack once on Wi-Fi and then scan pages later even with mobile data switched off." },
+    { "type": "p", "text": "Polyscan also has an ID card mode, which puts the front and back of a card on one A4 page at real size, ready to print. It is a separate job from OCR, but handy when an office asks for a copy of your card along with your typed-up documents." }
+  ],
+  "faq": [
+    { "q": "Which phone app can read printed Bangla text?", "a": "Polyscan reads Bangla (Bengali) text on your phone, along with 121 other languages, and can read Bangla and English on the same page. It is available on Android and iPhone." },
+    { "q": "Does Bangla OCR in Polyscan work offline?", "a": "Yes. The Bangla language pack is a small one-time download; after that, scanning and text recognition run on your phone without the internet. Your scans are never uploaded." },
+    { "q": "Can Polyscan read handwritten Bangla?", "a": "Not reliably. Polyscan is built for printed text, so handwriting may come out with many mistakes." },
+    { "q": "Can I edit the recognized Bangla text in Word?", "a": "Yes. You can share a scanned document as an editable Word (.docx) file, as plain text, as a searchable PDF or as JPG images." },
+    { "q": "Is Polyscan free?", "a": "Yes. Every feature and language is free, with no scan limit and no watermark. The free version shows ads, which one optional one-time purchase removes; there is no subscription." }
+  ]
+}
