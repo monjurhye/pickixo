@@ -1,0 +1,42 @@
+{
+  "slug": "count-symbols-pdf-plan-ipad",
+  "topic": "plantally-auto-count",
+  "app": "plantally",
+  "lang": "en",
+  "title": "How to count doors, outlets and fixtures on a PDF plan automatically",
+  "description": "Use Auto Count in PlanTally to box one symbol on a PDF plan and get every matching door, outlet or fixture on the sheet as a draft you review, then price and export it.",
+  "published": "2026-12-13",
+  "updated": "2026-12-13",
+  "lead": "To count doors, outlets or fixtures on a PDF plan automatically on iPad, open the plan in a takeoff app with symbol detection, such as PlanTally, and use Auto Count: box one example of the symbol, and the app finds the matching symbols on that sheet as a draft count that you review and accept before it goes into your takeoff.",
+  "body": [
+    { "type": "h2", "text": "Why counting by hand goes wrong" },
+    { "type": "p", "text": "Counts look like the easy part of a takeoff. You are not measuring anything, just tallying how many duplex outlets, recessed lights, doors or plumbing fixtures are on a sheet. In practice they are where mistakes hide. A busy electrical plan can have dozens of identical symbols scattered between notes, dimensions and room tags. Tick them off with a pen or tap them one by one and it is easy to skip one under a leader line or count another twice. A missed outlet or two may not sound like much, but it ends up as material and labor you did not price." },
+    { "type": "p", "text": "Automatic counting changes the job from finding every symbol to checking a list that has already been found. That is faster, and checking is something people are good at. I built Auto Count into [PlanTally](https://pickixo.com/plantally), my takeoff and estimating app for iPad, iPhone and Mac, for exactly this step." },
+    { "type": "h2", "text": "Step by step: an automatic count with Auto Count" },
+    { "type": "steps", "items": [
+      "Install PlanTally from the App Store and open it on your iPad. Every feature, Auto Count included, is free for the first 7 days.",
+      "Import your plan as a PDF from the Files app or iCloud Drive, and open the sheet you want to count, for example the electrical or reflected ceiling plan.",
+      "Set the scale. PlanTally reads the scale printed on the sheet and offers it, or you can pick an architectural, engineering or metric preset, or calibrate with any known dimension. A count does not need a scale, but the lengths and areas you measure on the same sheet do.",
+      "Choose Auto Count and draw a box around one clean example of the symbol you want, such as a single duplex outlet.",
+      "PlanTally finds the matching symbols on the sheet and shows them as a draft. Look over the whole sheet and compare the draft with the symbols you can see, and add any symbol it missed with the count tool.",
+      "When the draft is right, accept it. The count becomes part of your takeoff, next to your lengths and areas, ready to be priced.",
+      "Repeat for the next symbol (doors, light fixtures, sinks) so each item has its own count."
+    ] },
+    { "type": "p", "text": "Box a symbol that sits on its own, without text or lines running through it, so the example is clear. If the same item is drawn in two different ways on the drawings, count each version separately and check both drafts." },
+    { "type": "note", "text": "Auto Count gives you a draft, not a final answer. It finds symbols that match the one you boxed on that sheet, so always look over the result before you accept it, and check it against the legend and the schedules on the drawings. You are still the one responsible for the number in your bid. PlanTally is also a trial, not a free app: after the 7-day trial you can still open and view your projects, but new measurements, editing and exports need PlanTally Pro Lifetime." },
+    { "type": "h2", "text": "From a count to a priced bid" },
+    { "type": "p", "text": "A count on its own is just a number. In PlanTally you put your measurements into groups and give them material and labor prices, a waste percentage and a markup. Assemblies let you use formulas for materials, so the materials that go with an item are worked out from your measurements. There are trade templates for drywall, flooring, roofing, painting and concrete, or you can build your own. Prices can be in USD, CAD or GBP." },
+    { "type": "p", "text": "When the bid is ready, you can export a client report PDF with your logo, company details, totals and notes, a marked-up drawing PDF that shows your measurements with a legend, and Excel (.xlsx) and CSV files if you want to keep working in a spreadsheet. The marked-up drawing is a handy way to show a client or a colleague exactly what you counted." },
+    { "type": "h2", "text": "Other takeoff tools on the same sheet" },
+    { "type": "p", "text": "Counts usually sit next to measurements. Besides Auto Count and the manual count tool, PlanTally has length, area, rectangle, arc and angle tools. On vector PDFs you can snap to the lines and corners of the drawing, and you can tap inside a room to fill its area. Cut-outs, roof pitch, wall height and depth cover sloped areas, wall areas and volumes. You can also search text across your drawings, use split view, add markup, and compare two revisions of a sheet, with removed lines in red and added lines in blue, which helps you spot where symbols were added or taken away." },
+    { "type": "h2", "text": "Privacy and price" },
+    { "type": "p", "text": "PlanTally collects no data. Your drawings stay on your device and, if you turn on iCloud sync, in your own iCloud account. The app is a free download with every feature for 7 days. After that, PlanTally Pro Lifetime is a one-time purchase (launch price $49.99) that works on iPad, iPhone and Mac. There is no subscription." }
+  ],
+  "faq": [
+    { "q": "Can an iPad app count symbols on a PDF plan automatically?", "a": "Yes. With Auto Count in PlanTally you box one symbol and the app finds the matching symbols on the sheet as a draft that you review and accept." },
+    { "q": "Is the automatic count always exact?", "a": "Treat it as a draft. Look over the result, add any symbol it missed with the count tool, and check it against the drawing's legend before you accept it." },
+    { "q": "Does PlanTally work on iPhone and Mac too?", "a": "Yes. PlanTally runs on iPad, iPhone and Mac, and the same PlanTally Pro Lifetime purchase works on all three." },
+    { "q": "Is PlanTally free?", "a": "It is a free download with every feature for 7 days. After that, you can still open and view your projects, but new measurements, editing and exports need PlanTally Pro Lifetime, a one-time purchase with no subscription." },
+    { "q": "Does PlanTally upload my drawings?", "a": "No. PlanTally collects no data. Your drawings stay on your device and, if you turn on iCloud sync, in your own iCloud account." }
+  ]
+}
