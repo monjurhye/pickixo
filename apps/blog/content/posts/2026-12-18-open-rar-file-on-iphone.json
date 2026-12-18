@@ -1,0 +1,48 @@
+{
+  "slug": "open-rar-file-on-iphone",
+  "topic": "archivex-rar-iphone",
+  "app": "archivex",
+  "lang": "en",
+  "title": "How do I open a RAR file on iPhone? Extract it in a few taps",
+  "description": "The Files app can't open RAR on its own. Here is how to extract RAR, RAR5, multi-part and password-protected RAR files on iPhone or iPad with ArchiveX.",
+  "published": "2026-12-18",
+  "updated": "2026-12-18",
+  "lead": "To open a RAR file on iPhone, install a free archive app such as ArchiveX, open the RAR file from the Files app, Mail or Safari and choose ArchiveX (or share it to ArchiveX), then browse the contents and extract everything or only the files you need. ArchiveX handles RAR5, multi-part and password-protected RAR archives, and does all of it on your device.",
+  "body": [
+    { "type": "h2", "text": "Why your iPhone won't open a RAR file by itself" },
+    { "type": "p", "text": "A RAR file is an archive: many files and folders packed into one, usually compressed so it is smaller to send or download. The Files app on iPhone and iPad can unpack a ZIP on its own, but it does not open RAR. When you tap a .rar attachment or download, you usually get a plain preview with the file name and size and no way to see what is inside." },
+    { "type": "p", "text": "So you need an app that understands the RAR format. I built ArchiveX for exactly this: it is a free file and archive manager for iPhone and iPad that extracts ZIP, RAR (including the newer RAR5 format) and 7Z archives. It works with the Files app, so the RAR file can come from wherever it landed: Files, iCloud Drive, a Mail attachment or a Safari download." },
+    { "type": "h2", "text": "How to open a RAR file with ArchiveX" },
+    { "type": "steps", "items": [
+      "Install ArchiveX from the App Store. It needs iOS 17 or later.",
+      "Find the RAR file where it is: in the Files app, in iCloud Drive, as an attachment in Mail, or in your Safari downloads.",
+      "Open it and choose ArchiveX, or use the share button and share it to ArchiveX.",
+      "Browse the contents first, so you can see the files and folders inside before you extract anything.",
+      "Extract everything, or pick only the files you need and extract just those.",
+      "Save the extracted files anywhere in the Files app, or open them right away: ArchiveX can preview photos, PDFs, documents, audio and video."
+    ] },
+    { "type": "p", "text": "Browsing before you extract is worth a second. Archives often carry a whole folder tree when you only want one PDF or a handful of photos. Picking only those files saves space on your phone and keeps your Files app tidy." },
+    { "type": "h2", "text": "Multi-part RAR files (.part1.rar, .part2.rar…)" },
+    { "type": "p", "text": "Large downloads are often split into several pieces named like file.part1.rar, file.part2.rar, file.part3.rar. These pieces belong together: one part on its own is not the whole archive. ArchiveX opens multi-part RAR sets, so download every part and keep them together in the same folder in Files before you open the first one. If a part is missing, the archive cannot be fully extracted, so check that the set is complete." },
+    { "type": "h2", "text": "Password-protected RAR files" },
+    { "type": "p", "text": "Some RAR files are locked with a password by whoever made them. ArchiveX opens password-protected ZIP, RAR and 7Z archives: you type the password when it asks, and the files extract as usual. You need the real password from the person or site that sent the file; no app can or should guess it for you. ArchiveX never stores the passwords you type." },
+    { "type": "h2", "text": "Your files stay on your phone" },
+    { "type": "p", "text": "Many people are wary of online \"unzip\" sites, and for good reason: you would be uploading your documents to someone else's server. ArchiveX processes archives on your device. Files are never uploaded, there is no account to create, and passwords are never stored. That matters when the RAR holds scanned IDs, contracts or family photos." },
+    { "type": "list", "items": [
+      "Extracts ZIP, RAR (including RAR5) and 7Z",
+      "Opens password-protected and multi-part RAR archives",
+      "Works with Files, iCloud Drive, Mail and Safari",
+      "Free with ads; one optional one-time Remove Ads purchase, no subscription"
+    ] },
+    { "type": "note", "text": "ArchiveX extracts RAR and 7Z, but it creates ZIP archives only. If you need to send files back as one package, it can compress files and folders into a ZIP, with an optional AES-256 password, but it cannot make a new RAR file." },
+    { "type": "p", "text": "You can read more about the app, including how ZIP creation and file management work, on the [ArchiveX page](https://pickixo.com/archivex)." }
+  ],
+  "faq": [
+    { "q": "Can the iPhone Files app open RAR files?", "a": "No, the Files app does not open RAR on its own. Install an archive app such as ArchiveX, then open the RAR from Files and choose ArchiveX to see and extract what is inside." },
+    { "q": "Does ArchiveX open RAR5 files?", "a": "Yes. ArchiveX extracts RAR including RAR5, as well as ZIP and 7Z." },
+    { "q": "How do I open a RAR split into .part1.rar and .part2.rar?", "a": "Download every part, keep them together in the same folder in Files, then open the set with ArchiveX. It supports multi-part RAR archives." },
+    { "q": "Can I open a password-protected RAR on iPhone?", "a": "Yes, if you know the password. ArchiveX opens password-protected ZIP, RAR and 7Z archives and never stores the passwords you type." },
+    { "q": "Can ArchiveX create RAR files?", "a": "No. It extracts RAR and 7Z but creates ZIP files only, optionally protected with an AES-256 password." },
+    { "q": "Is ArchiveX free?", "a": "Yes. Every feature is free, with ads. A one-time Remove Ads purchase removes them; it is not a subscription." }
+  ]
+}
