@@ -894,6 +894,16 @@ export const APP_PAGES: AppPage[] = [
       { title: 'Reports and export', body: 'A client report PDF with your logo, company details, totals and notes; a marked-up drawing PDF with a legend; Excel (.xlsx) and CSV.' },
       { title: 'Work with your plans', body: 'Import PDFs from Files or iCloud Drive, search text across drawings, split view, markup, and compare two revisions of a sheet: removed lines in red, added lines in blue.' },
     ],
+    sections: [
+      {
+        heading: 'Mac version direct from Pickixo (in preparation)',
+        body:
+          'We are preparing a Mac version of PlanTally sold directly on pickixo.com. It is not on sale yet. '
+          + 'The planned price is $49.99, paid once, with no subscription. You will download the app from this site '
+          + 'and receive a licence key by email. This licence will cover the Mac only. For iPad and iPhone, '
+          + 'or one purchase across all three, use the App Store version, which is available now.',
+      },
+    ],
     notes: [
       'After the 7-day trial you can still open and view your projects; new measurements, editing and exports need PlanTally Pro Lifetime.',
       'PlanTally collects no data. Your drawings stay on your device and, if you turn on iCloud sync, in your own iCloud account.',
@@ -913,7 +923,7 @@ export const APP_PAGES: AppPage[] = [
         + 'দৈর্ঘ্য, ক্ষেত্রফল আর সংখ্যা মাপুন, তারপর দাম বসিয়ে ক্লায়েন্টের জন্য রিপোর্ট, Excel বা CSV বানান। '
         + '৭ দিন সব ফিচার ফ্রি; তারপর একবারের কেনাকাটা, কোনো সাবস্ক্রিপশন নেই। অ্যাপটি এখন ইংরেজিতে।',
     },
-    updated: '2026-12-05',
+    updated: '2026-12-25',
   },
 ];
 

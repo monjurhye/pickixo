@@ -130,6 +130,11 @@ export default function PricingPage() {
         These purchases are made inside the app and billed by the store.
       </p>
       <p>
+        A Mac version of <Link href="/plantally">PlanTally</Link> sold directly on
+        pickixo.com is in preparation, at a planned one-time price of $49.99. It
+        is not on sale yet.
+      </p>
+      <p>
         Our other apps are free to download; see <Link href="/our-apps">our apps</Link>.
         Ebooks are sold separately in the <Link href="/shop">shop</Link>, priced in
         Bangladeshi taka.
