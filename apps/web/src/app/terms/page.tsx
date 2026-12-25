@@ -33,9 +33,8 @@ export default function TermsPage() {
       <h2>2. Free tools and information</h2>
       <p>
         The calculators, guides and learning games on this site are free. We work
-        to keep them correct, but they are for information only. Salary, pay
-        fixation and banking figures should be checked with your accounts office
-        or bank before you rely on them for a decision.
+        to keep them correct, but they are for information only. Banking and land figures should be checked with your
+        bank or the relevant office before you rely on them for a decision.
       </p>
 
       <h2>3. Buying a product</h2>

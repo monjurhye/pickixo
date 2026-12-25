@@ -1,4 +1,5 @@
 import { APP_PAGES } from '@/lib/app-pages';
+import { IS_STATIC_SITE } from '@/lib/static-site';
 import { SITE_URL, SITE_DESCRIPTION, ORGANIZATION_PROFILES, FOUNDER_PROFILES } from '@/lib/seo';
 
 /**
@@ -33,11 +34,13 @@ export function GET() {
     '',
     `- [সহজ প্রাথমিক](${u('/সহজ-প্রাথমিক')}): free Bangla lessons, worked math solutions and exam suggestions for Class 1–5, following the NCTB textbooks`,
     '',
-    '## Free tools',
-    '',
-    `- [Bangladesh govt salary calculator 2026](${u('/govt-salary-calculator-bangladesh')}): salary by grade under the 2026 pay scale`,
-    `- [Pay scale 2026](${u('/pay-scale-2026')}): the full grade table`,
-    '',
+    ...(IS_STATIC_SITE ? [] : [
+      '## Free tools',
+      '',
+      `- [Bangladesh govt salary calculator 2026](${u('/govt-salary-calculator-bangladesh')}): salary by grade under the 2026 pay scale`,
+      `- [Pay scale 2026](${u('/pay-scale-2026')}): the full grade table`,
+      '',
+    ]),
     '## Profiles',
     '',
     ...[...ORGANIZATION_PROFILES, ...FOUNDER_PROFILES].map((p) => `- ${p}`),

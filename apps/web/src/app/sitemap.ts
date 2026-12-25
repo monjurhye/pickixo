@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { apiFetchOrNull } from '@/lib/api';
 import { SITE_URL, absoluteUrl } from '@/lib/seo';
 import { SHOWN_VERTICALS, SUBMENUS } from '@/lib/verticals';
+import { IS_STATIC_SITE } from '@/lib/static-site';
 import { subMenuHasContent, verticalHasContent } from '@/lib/listing-content';
 import { PRODUCTS } from '@/lib/business';
 import { APP_PAGES } from '@/lib/app-pages';
@@ -99,14 +100,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // built from a gazette rather than a registered app, so it is listed from
     // code. lastModified is the gazette date, which is genuinely when this
     // content last changed and will not move until the next pay order.
-    ...PAY_SCALE_ROUTES.map((route) => ({
+    // The static site leaves these pages out (scripts/build-static.mjs).
+    ...(IS_STATIC_SITE ? [] : PAY_SCALE_ROUTES).map((route) => ({
       url: absoluteUrl(route.path),
       lastModified: new Date(GAZETTE_DATE),
       changeFrequency: 'yearly' as const,
       priority: route.priority,
     })),
     // Land-services helper: static links, converter and checklist.
-    { url: absoluteUrl('/bhumi-seba'), changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...(IS_STATIC_SITE ? [] : [{ url: absoluteUrl('/bhumi-seba'), changeFrequency: 'monthly' as const, priority: 0.7 }]),
     // সহজ প্রাথমিক: static pages built from the exported chapter JSON.
     // Bangla paths are percent-encoded, as a sitemap URL must be.
     { url: absoluteUrl(encodeURI(SOHOJ)), changeFrequency: 'monthly' as const, priority: 0.8 },

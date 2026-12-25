@@ -25,8 +25,8 @@ export const SITE_NAME = 'Pickixo';
 export const SITE_TAGLINE = 'Apps, games and useful tools from Bangladesh';
 
 export const SITE_DESCRIPTION =
-  'Pickixo is a software studio in Bangladesh that makes iPhone, iPad, Mac ' +
-  'and Android apps, free salary calculators, and সহজ প্রাথমিক, ' +
+  'Pickixo, from Bangladesh, makes its own iPhone, iPad, Mac ' +
+  'and Android apps, ebooks, and সহজ প্রাথমিক, ' +
   'a Bangla learning site for Class 1–5.';
 
 /**
@@ -187,7 +187,7 @@ export function organizationSchema() {
     areaServed: 'Worldwide',
     knowsAbout: [
       'iOS apps', 'Android apps', 'AI', 'Construction takeoff software',
-      'Bangladesh salary calculator', 'Bangla primary education',
+      'Bangla primary education',
     ],
     founder: { '@id': FOUNDER_ID },
     sameAs: ORGANIZATION_PROFILES,

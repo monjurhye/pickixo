@@ -21,7 +21,7 @@ const SERVICES = [
     icon: 'M10 2.5l1.8 4.2 4.2 1.8-4.2 1.8L10 14.5l-1.8-4.2L4 8.5l4.2-1.8zM15.5 13l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z',
     title: 'AI-built software',
     titleBn: 'এআই দিয়ে সফটওয়্যার',
-    body: 'We use AI to design, build and ship real products, fast and to a high standard.',
+    body: 'We use AI to design, build and ship our own apps, fast and to a high standard.',
     href: '/experience',
     cta: 'Our experience',
   },
@@ -107,7 +107,7 @@ export default async function HomePage() {
               <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1
                             text-micro font-medium text-ink-muted">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                Software studio · Bangladesh
+                Our own apps · Made in Bangladesh
               </p>
               <h1 className="mt-6 text-display text-ink">
                 Useful software for Bangladesh, built with AI.
@@ -175,7 +175,7 @@ export default async function HomePage() {
         {/* --- what we do ------------------------------------------------- */}
         <section id="work" aria-labelledby="work-heading" className="scroll-mt-20">
           <div className="mx-auto max-w-6xl px-4 py-20">
-            <Eyebrow n="01">What we do</Eyebrow>
+            <Eyebrow n="01">What we make</Eyebrow>
             <h2 id="work-heading" className="mt-4 max-w-2xl text-title text-ink">
               From idea to app store, with AI at the centre
             </h2>
@@ -320,7 +320,7 @@ export default async function HomePage() {
                           border border-accent/25 bg-accent/10 px-6 py-10 sm:px-12">
             <div>
               <h2 className="font-display text-heading font-normal text-ink">
-                Have a project, a question, or found a bug?
+                Have a question, or found a bug?
               </h2>
               <p lang="bn" className="mt-1 text-body text-ink-muted">যেকোনো প্রয়োজনে যোগাযোগ করুন।</p>
             </div>

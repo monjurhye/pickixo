@@ -1,3 +1,4 @@
+import { IS_STATIC_SITE } from './static-site';
 import { SUBMENUS, submenuHref } from './verticals';
 
 /**
@@ -25,7 +26,7 @@ const jobs: NavLink[] = (SUBMENUS.jobs ?? [])
 
 export const HEADER_NAV: NavItem[] = [
   { name: 'Home', nameBn: 'হোম', href: '/' },
-  { name: 'Jobs', nameBn: 'চাকরি', href: '/jobs', sub: jobs },
+  ...(IS_STATIC_SITE ? [] : [{ name: 'Jobs', nameBn: 'চাকরি', href: '/jobs', sub: jobs }]),
   {
     name: 'Education',
     nameBn: 'শিক্ষা',

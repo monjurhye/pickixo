@@ -57,6 +57,39 @@ const SERVER_ONLY = [
   // সহজ প্রাথমিক print copies: only rendered to make the paid PDFs
   // (scripts/sohoj-print-pdf.mjs). Publishing them would give the book away.
   'src/app/sohoj-print',
+  // Taken off pickixo.com on 2026-12-25 with the Jobs and Bangladesh sections: a payment
+  // provider's reviewer read them as government services. To bring them back,
+  // drop these lines, 'jobs' and 'bangladesh' in src/lib/verticals.ts, the IS_STATIC_SITE checks
+  // in nav.ts, sitemap.ts and llms.txt, and the 302s in public/_redirects.
+  'src/app/bhumi-seba',
+  'src/app/salary-calculator',
+  'src/app/pay-scale-2026',
+  'src/app/pay-fixation-2026',
+  'src/app/2015-vs-2026-pay-scale',
+  'src/app/increment-calculator',
+  'src/app/gross-salary-calculator',
+  'src/app/salary-checker',
+  'src/app/govt-salary-calculator-bangladesh',
+  'src/app/grade-1-salary',
+  'src/app/grade-2-salary',
+  'src/app/grade-3-salary',
+  'src/app/grade-4-salary',
+  'src/app/grade-5-salary',
+  'src/app/grade-6-salary',
+  'src/app/grade-7-salary',
+  'src/app/grade-8-salary',
+  'src/app/grade-9-salary',
+  'src/app/grade-10-salary',
+  'src/app/grade-11-salary',
+  'src/app/grade-12-salary',
+  'src/app/grade-13-salary',
+  'src/app/grade-14-salary',
+  'src/app/grade-15-salary',
+  'src/app/grade-16-salary',
+  'src/app/grade-17-salary',
+  'src/app/grade-18-salary',
+  'src/app/grade-19-salary',
+  'src/app/grade-20-salary',
 ];
 
 // The background remover runs in the browser, but its model is an 88 MB file

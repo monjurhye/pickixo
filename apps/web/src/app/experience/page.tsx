@@ -146,7 +146,7 @@ export default async function ExperiencePage() {
 
         <section className="mx-auto max-w-6xl px-4 pt-12">
           <p className="max-w-2xl font-display text-heading font-normal text-ink">
-            Want to work together, or learn from my experience?{' '}
+            Have a question about my apps or ebooks?{' '}
             <Link href="/contact" className="text-accent-ink underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
               Get in touch
             </Link>.
