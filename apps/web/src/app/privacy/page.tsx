@@ -19,8 +19,8 @@ export default function PrivacyPage() {
       updated={BUSINESS.policiesUpdated}
       intro={
         <p>
-          This policy is for the website pickixo.com. Each of our Android apps has
-          its own privacy policy — see <Link href="/our-apps" className="text-accent-ink underline underline-offset-2">Our Android apps</Link>.
+          This policy is for the website pickixo.com. Each of our apps has
+          its own privacy policy — see <Link href="/our-apps" className="text-accent-ink underline underline-offset-2">Our apps</Link>.
         </p>
       }
     >
@@ -53,6 +53,14 @@ export default function PrivacyPage() {
         itself is processed by the payment gateway: your card number, bank login
         or wallet PIN go to the gateway and are never seen by us. We keep order
         records for as long as the law requires for accounts.
+      </p>
+      <p>
+        Where a checkout is run by Paddle, our online reseller and Merchant of
+        Record, Paddle collects your email, country and payment details to take
+        the payment, work out tax and prevent fraud, under{' '}
+        <a href="https://www.paddle.com/legal/privacy">Paddle’s privacy policy</a>.
+        Paddle shares your email and order details with us so we can deliver the
+        product and support you.
       </p>
 
       {PIXEL_ID ? (

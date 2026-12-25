@@ -25,7 +25,7 @@ export default function TermsPage() {
     >
       <h2>1. Who we are</h2>
       <p>
-        pickixo.com is run by {BUSINESS_NAME}, a business in Bangladesh. You can
+        pickixo.com is run by {BUSINESS_NAME}{BUSINESS.proprietor ? <>, a sole proprietorship in Bangladesh owned by {BUSINESS.proprietor}</> : ', a business in Bangladesh'}. You can
         reach us at <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> or through
         the <Link href="/contact">contact page</Link>.
       </p>
@@ -40,11 +40,24 @@ export default function TermsPage() {
 
       <h2>3. Buying a product</h2>
       <ul>
-        <li>Products and their prices in Bangladeshi taka are listed in the <Link href="/shop">shop</Link>. The price shown when you pay is the price you are charged.</li>
+        <li>Each product’s price and currency are shown on its page, or in the <Link href="/shop">shop</Link>. The price shown when you pay is the price you are charged.</li>
         <li>Payment is taken by a third-party payment gateway. Your card, bank or mobile-wallet details go to the gateway, not to us.</li>
         <li>An order is complete when the payment is confirmed. We then deliver the product as described on its listing.</li>
         <li>Refunds follow our <Link href="/refund-policy">refund &amp; return policy</Link>.</li>
       </ul>
+      <p>
+        Where a checkout is run by Paddle, the order is conducted by our online
+        reseller, Paddle.com. Paddle is the Merchant of Record for those orders:
+        it takes the payment, handles any sales tax, and issues the receipt and
+        any refund. <a href="https://www.paddle.com/legal/checkout-buyer-terms">Paddle’s buyer terms</a> also
+        apply to them.
+      </p>
+      <p>
+        A subscription renews at the price and interval shown at checkout until
+        you cancel it. You can cancel at any time through the link in your
+        receipt or by emailing us. You keep access until the end of the period
+        you have paid for.
+      </p>
 
       <h2>4. Using what you buy</h2>
       <p>
@@ -54,9 +67,10 @@ export default function TermsPage() {
 
       <h2>5. Our apps</h2>
       <p>
-        Our Android apps are distributed through Google Play, and Google Play’s
-        terms also apply to them. Each app has its own privacy policy, linked from{' '}
-        <Link href="/our-apps">Our Android apps</Link>.
+        Our apps are distributed through Google Play and the Apple App Store, and
+        the store’s terms also apply to them. Purchases made inside an app are
+        billed and refunded by that store. Each app has its own privacy policy, linked from{' '}
+        <Link href="/our-apps">Our apps</Link>.
       </p>
 
       <h2>6. Links to other sites</h2>

@@ -46,7 +46,7 @@ export const BUSINESS: Business = {
   tradeLicenceNo: '77343802260236',
   refundWindowDays: 7,
   refundProcessingDays: 7,
-  policiesUpdated: '2026-11-21',
+  policiesUpdated: '2026-12-25',
 };
 
 /** The name to print: the licensed name once it is filled in, else "Pickixo". */

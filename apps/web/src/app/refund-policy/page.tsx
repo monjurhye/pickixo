@@ -61,6 +61,29 @@ export default function RefundPolicyPage() {
         provider.
       </p>
 
+      <h2>Orders paid through Paddle</h2>
+      <p>
+        If your receipt is from Paddle.com, our online reseller and Merchant of
+        Record, you can ask for a refund within 14 days of the purchase or of the
+        latest renewal. Email us, or contact Paddle
+        at <a href="https://paddle.net">paddle.net</a>. Refunds for these orders are
+        issued by Paddle to the payment method you used,
+        under <a href="https://www.paddle.com/legal/refund-policy">Paddle’s refund policy</a>.
+        Cancelling a subscription stops future renewals.
+      </p>
+
+      <h2>Purchases inside our apps</h2>
+      <p>
+        These are billed by Apple or Google, so please ask for the refund from the
+        App Store or Google Play.
+      </p>
+
+      <h2>Your legal rights</h2>
+      <p>
+        Nothing in this policy limits any refund or cancellation right you have
+        under the consumer law of your country.
+      </p>
+
       <h2>Products bought through Pickixo Shop</h2>
       <p>
         Items you find on <a href="https://shop.pickixo.com">shop.pickixo.com</a> are
