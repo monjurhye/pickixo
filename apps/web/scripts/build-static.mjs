@@ -57,10 +57,12 @@ const SERVER_ONLY = [
   // সহজ প্রাথমিক print copies: only rendered to make the paid PDFs
   // (scripts/sohoj-print-pdf.mjs). Publishing them would give the book away.
   'src/app/sohoj-print',
-  // Taken off pickixo.com on 2026-12-25 with the Jobs and Bangladesh sections: a payment
-  // provider's reviewer read them as government services. To bring them back,
-  // drop these lines, 'jobs' and 'bangladesh' in src/lib/verticals.ts, the IS_STATIC_SITE checks
+  // Taken off pickixo.com on 2026-12-25 with the Jobs, Bangladesh and Banking
+  // sections: a payment provider's reviewer read them as government services
+  // (and banking pages read as financial services). To bring them back,
+  // drop these lines, 'jobs', 'bangladesh' and 'banking' in src/lib/verticals.ts, the IS_STATIC_SITE checks
   // in nav.ts, sitemap.ts and llms.txt, and the 302s in public/_redirects.
+  'src/app/banking',
   'src/app/bhumi-seba',
   'src/app/salary-calculator',
   'src/app/pay-scale-2026',

@@ -301,10 +301,10 @@ export default async function HomePage() {
                  className="h-28 w-28 rounded-full object-cover object-[50%_30%] ring-4 ring-accent/15" />
             <div>
               <Eyebrow n="04">The founder</Eyebrow>
-              <h2 id="founder-heading" className="mt-3 text-title text-ink">AI expert, app developer</h2>
+              <h2 id="founder-heading" className="mt-3 text-title text-ink">The person who builds the apps</h2>
               <p className="mt-3 max-w-2xl text-body text-ink-muted">
-                Experienced in building apps with AI for Google Play and the App Store,
-                in education products, and in earning online.
+                Designs, builds and publishes Pickixo&apos;s own apps for Google Play and the
+                App Store, and its Bangla learning products.
               </p>
               <Link href="/experience"
                     className="mt-4 inline-flex items-center gap-1.5 text-small font-medium text-accent-ink hover:underline">

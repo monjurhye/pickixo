@@ -82,9 +82,9 @@ export const VERTICAL_SLUGS = VERTICALS.map((v) => v.slug) as readonly string[];
  * menus, homepage, sitemap and build, and public/_redirects sends their old
  * addresses home. The server build still has them all. Jobs is here because the
  * pay-scale pages, which are all it held, are left out of the static site too;
- * Bangladesh likewise, with the land-services page.
+ * Bangladesh likewise, with the land-services page. Banking held only stubs.
  */
-const EMPTY_ON_STATIC_SITE = new Set(['ai', 'apps', 'tools', 'games', 'jobs', 'bangladesh']);
+const EMPTY_ON_STATIC_SITE = new Set(['ai', 'apps', 'tools', 'games', 'jobs', 'bangladesh', 'banking']);
 
 /** The sections this build actually shows. Use this for anything a visitor sees. */
 export const SHOWN_VERTICALS = IS_STATIC_SITE

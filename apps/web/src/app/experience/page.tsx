@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = buildMetadata({
   title: 'My Experience',
   description:
-    'AI expert: building and publishing Android apps on Google Play Console, iOS apps, education products, and online income.',
+    'How the founder of Pickixo builds and publishes its own Android and iOS apps, Bangla learning products and ebooks.',
   path: '/experience',
 });
 
@@ -48,11 +48,11 @@ const AREAS = [
   },
   {
     n: '05',
-    title: 'Online income',
-    titleBn: 'অনলাইন ইনকাম',
-    body: 'Practical experience of earning online: apps, digital products and online sales.',
-    bodyBn: 'অনলাইনে আয়ের বাস্তব অভিজ্ঞতা: অ্যাপ, ডিজিটাল প্রোডাক্ট ও অনলাইন বিক্রি।',
-    link: { href: '/shop', label: 'Digital products' },
+    title: 'Digital products',
+    titleBn: 'ডিজিটাল প্রোডাক্ট',
+    body: 'Writing and publishing our own ebooks and printable PDFs in Bangla.',
+    bodyBn: 'বাংলায় নিজেদের ই-বুক ও প্রিন্ট করার পিডিএফ তৈরি ও প্রকাশ।',
+    link: { href: '/shop', label: 'Open the shop' },
   },
 ];
 
@@ -101,15 +101,15 @@ export default async function ExperiencePage() {
             <p className="text-micro font-semibold uppercase tracking-[0.14em] text-ink-subtle">
               My Experience · <span lang="bn" className="normal-case tracking-normal">আমার অভিজ্ঞতা</span>
             </p>
-            <h1 className="mt-4 text-display text-ink">AI Expert</h1>
-            <p lang="bn" className="mt-2 text-heading font-normal text-accent-ink">এআই এক্সপার্ট</p>
+            <h1 className="mt-4 text-display text-ink">I build Pickixo&apos;s own apps</h1>
+            <p lang="bn" className="mt-2 text-heading font-normal text-accent-ink">পিকিক্সোর নিজের অ্যাপ বানাই</p>
             <p className="mt-6 max-w-xl text-subheading font-normal text-ink-muted">
-              I use AI to build Android apps for Google Play, iOS apps, and education
-              products, and I have hands-on experience of earning online.
+              I use AI to design, build and publish our own Android and iOS apps, and our
+              own Bangla learning products.
             </p>
             <p lang="bn" className="mt-3 max-w-xl text-body text-ink-muted">
-              এআই দিয়ে প্লে কনসোলের অ্যান্ড্রয়েড অ্যাপ, আইওএস অ্যাপ ও শিক্ষা বিষয়ক প্রোডাক্ট তৈরি করি,
-              এবং অনলাইন ইনকাম বিষয়ে আমার বাস্তব অভিজ্ঞতা আছে।
+              এআই দিয়ে আমাদের নিজেদের অ্যান্ড্রয়েড ও আইওএস অ্যাপ এবং বাংলা শেখার প্রোডাক্ট
+              ডিজাইন, তৈরি ও প্রকাশ করি।
             </p>
           </div>
         </section>
@@ -117,7 +117,7 @@ export default async function ExperiencePage() {
         <section aria-labelledby="areas-heading" className="border-t border-border bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-16">
             <h2 id="areas-heading" className="text-title text-ink">
-              Areas of expertise <span lang="bn" className="ml-2 text-subheading font-normal text-ink-subtle">দক্ষতার ক্ষেত্র</span>
+              What I work on <span lang="bn" className="ml-2 text-subheading font-normal text-ink-subtle">যা নিয়ে কাজ করি</span>
             </h2>
             <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {AREAS.map((a) => (
