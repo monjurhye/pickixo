@@ -5,7 +5,8 @@ import { BUSINESS, BUSINESS_NAME } from '@/lib/business';
 
 const COMPANY = [
   { href: '/about', label: 'About' },
-  { href: '/our-apps', label: 'Our Android apps' },
+  { href: '/our-apps', label: 'Digital products' },
+  { href: '/mobile-apps', label: 'iPhone and Android apps' },
   { href: '/experience', label: 'My experience' },
   { href: 'https://guides.pickixo.com', label: 'App guides', external: true },
   { href: '/pricing', label: 'Pricing' },

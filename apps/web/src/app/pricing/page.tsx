@@ -135,7 +135,7 @@ export default function PricingPage() {
         is not on sale yet.
       </p>
       <p>
-        Our other apps are free to download; see <Link href="/our-apps">our apps</Link>.
+        Our other apps are free to download; see <Link href="/mobile-apps">our apps</Link>.
         Ebooks are sold separately in the <Link href="/shop">shop</Link>, priced in
         Bangladeshi taka.
       </p>

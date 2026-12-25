@@ -68,7 +68,7 @@ export async function AppLandingPage({ app }: { app: AppPage }) {
           __html: jsonLd(
             breadcrumbSchema([
               { name: t.home, path: '/' },
-              { name: t.apps, path: '/our-apps' },
+              { name: t.apps, path: '/mobile-apps' },
               { name: app.name, path: app.path },
             ]),
             mobileApplicationSchema({
@@ -95,7 +95,7 @@ export async function AppLandingPage({ app }: { app: AppPage }) {
         <nav aria-label="Breadcrumb" className="text-small text-ink-subtle">
           <Link href="/" className="hover:text-ink">{t.home}</Link>
           <span className="mx-1.5" aria-hidden="true">›</span>
-          <Link href="/our-apps" className="hover:text-ink">{t.apps}</Link>
+          <Link href="/mobile-apps" className="hover:text-ink">{t.apps}</Link>
           <span className="mx-1.5" aria-hidden="true">›</span>
           <span className="text-ink-muted">{app.name}</span>
         </nav>

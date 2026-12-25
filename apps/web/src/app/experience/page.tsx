@@ -28,7 +28,7 @@ const AREAS = [
     titleBn: 'অ্যান্ড্রয়েড অ্যাপ · প্লে কনসোল',
     body: 'Building Android apps and games with AI and publishing them through Google Play Console.',
     bodyBn: 'এআই দিয়ে অ্যান্ড্রয়েড অ্যাপ ও গেম তৈরি এবং প্লে কনসোলে প্রকাশ।',
-    link: { href: '/our-apps', label: 'See the apps' },
+    link: { href: '/mobile-apps', label: 'See the apps' },
   },
   {
     n: '03',

@@ -69,7 +69,7 @@ export default function TermsPage() {
         Our apps are distributed through Google Play and the Apple App Store, and
         the store’s terms also apply to them. Purchases made inside an app are
         billed and refunded by that store. Each app has its own privacy policy, linked from{' '}
-        <Link href="/our-apps">Our apps</Link>.
+        <Link href="/mobile-apps">Our apps</Link>.
       </p>
 
       <h2>6. Links to other sites</h2>

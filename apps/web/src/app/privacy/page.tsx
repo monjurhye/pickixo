@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       intro={
         <p>
           This policy is for the website pickixo.com. Each of our apps has
-          its own privacy policy — see <Link href="/our-apps" className="text-accent-ink underline underline-offset-2">Our apps</Link>.
+          its own privacy policy — see <Link href="/mobile-apps" className="text-accent-ink underline underline-offset-2">Our apps</Link>.
         </p>
       }
     >

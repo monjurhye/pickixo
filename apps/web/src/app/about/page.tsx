@@ -35,7 +35,7 @@ const QUICK_ANSWERS = [
   {
     q: 'Where can I download Pickixo apps?',
     a: 'On Google Play and the Apple App Store. Every app, with its store link, is on the Pickixo apps page.',
-    link: { href: '/our-apps', label: 'Our apps page' },
+    link: { href: '/mobile-apps', label: 'Our apps page' },
   },
   {
     q: 'Is সহজ প্রাথমিক free?',
@@ -89,7 +89,7 @@ export default function AboutPage() {
       <h2>What we make</h2>
       <ul>
         <li><strong>iOS apps</strong> on the App Store — <Link href="/plantally">PlanTally</Link>, <Link href="/polyscan">Polyscan</Link>, <Link href="/archivex">ArchiveX</Link>, <Link href="/constructioncalc">ConstructionCalc</Link>, <Link href="/khamar-bondhu">Khamar Bondhu</Link> and <Link href="/music-player">Music Player</Link>.</li>
-        <li><strong>Android apps and games</strong> on Google Play — <Link href="/our-apps">see the list</Link>.</li>
+        <li><strong>Android apps and games</strong> on Google Play — <Link href="/mobile-apps">see the list</Link>.</li>
         <li><strong>সহজ প্রাথমিক</strong> — free Bangla lessons, worked math solutions and exam suggestions for Class 1–5, at <Link href="/সহজ-প্রাথমিক">pickixo.com/সহজ-প্রাথমিক</Link>.</li>
         <li><strong>Free tools in the browser</strong> — learning games for young children and Class 2.</li>
         <li><strong>Digital products</strong> — listed with their prices in the <Link href="/shop">shop</Link>.</li>

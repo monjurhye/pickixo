@@ -30,7 +30,7 @@ const SERVICES = [
     title: 'Android apps',
     titleBn: 'অ্যান্ড্রয়েড অ্যাপ',
     body: 'Apps and games built for Bangladesh and published on Google Play.',
-    href: '/our-apps#android',
+    href: '/mobile-apps#android',
     cta: 'See the apps',
   },
   {
@@ -38,7 +38,7 @@ const SERVICES = [
     title: 'iOS apps',
     titleBn: 'আইওএস অ্যাপ',
     body: 'Apps for iPhone, iPad and Mac, published on the App Store.',
-    href: '/our-apps#iphone',
+    href: '/mobile-apps#iphone',
     cta: 'See the apps',
   },
   {

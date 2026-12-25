@@ -1,74 +1,67 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { TextPage } from '@/components/layout/TextPage';
 import { buildMetadata } from '@/lib/seo';
-import { PLAY_APPS, PLAY_DEVELOPER_URL, playUrl } from '@/lib/play-apps';
-import { APP_STORE_APPS, appStoreUrl } from '@/lib/app-store-apps';
-import { pageForAppStoreId, pageForPlayId } from '@/lib/app-pages';
+import { BUSINESS } from '@/lib/business';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Our iPhone and Android apps',
-  description: 'Pickixo apps on the App Store and Google Play — Polyscan, ArchiveX, Khamar Bondhu, ConstructionCalc, PlanTally, Ludo Tiger and more — with each Android app’s privacy policy.',
+  title: 'Digital products',
+  description: 'Software and ebooks made and sold by Pickixo: what each one is, what it costs and how it is delivered.',
   path: '/our-apps',
 });
 
-/** The app's name, linked to its own page on this site when it has one. */
-function AppName({ name, page }: { name: string; page?: string }) {
-  return page ? <a href={page}>{name}</a> : <>{name}</>;
-}
-
-export default function OurAppsPage() {
+/** The product page given to payment providers. Keep it true: say what is on sale now and what is not yet. */
+export default function DigitalProductsPage() {
   return (
     <TextPage
-      eyebrow="App Store and Google Play"
-      title="Our apps"
+      eyebrow="Pickixo"
+      title="Digital products"
       intro={
         <p>
-          Every app we publish for iPhone and Android. You can also see our
-          Android apps on{' '}
-          <a href={PLAY_DEVELOPER_URL} className="text-accent-ink underline underline-offset-2">our Google Play developer page</a>.
+          We make and sell our own digital products: software and ebooks.
+          Everything is delivered online. We do not sell physical goods, and we
+          do not take on work for clients.
         </p>
       }
     >
-      <h2 id="iphone">On the App Store (iPhone)</h2>
-      <ul className="!list-none !pl-0">
-        {APP_STORE_APPS.map((app) => {
-          const page = pageForAppStoreId(app.id);
-          return (
-            <li key={app.id} className="border-b border-border py-4">
-              <p className="text-subheading text-ink">
-                <AppName name={app.name} page={page} />
-                {app.nameBn ? <span lang="bn" className="ml-2 text-small font-normal text-ink-muted">{app.nameBn}</span> : null}
-              </p>
-              <p className="mt-1">{app.blurb}</p>
-              <p className="mt-1 text-small">
-                {page ? <><a href={page}>About the app</a> · </> : null}
-                <a href={appStoreUrl(app.id)}>Download on the App Store</a>
-              </p>
-            </li>
-          );
-        })}
+      <h2 id="software">Software for Mac</h2>
+      <p><strong>In preparation, not on sale yet.</strong></p>
+      <p>
+        A construction takeoff and estimating app for contractors and
+        estimators, sold directly from this website.
+      </p>
+      <ul>
+        <li>Open PDF plans and set the drawing scale</li>
+        <li>Measure lengths, areas and counts</li>
+        <li>Turn the measurements into a priced bid</li>
+        <li>Export the bid as PDF, Excel or CSV</li>
       </ul>
+      <p>
+        <strong>Planned price:</strong> $49.99, paid once, with no subscription.
+        <br />
+        <strong>Delivery:</strong> download the app from this website and receive
+        a licence key by email after payment.
+      </p>
 
-      <h2 id="android">On Google Play (Android)</h2>
-      <ul className="!list-none !pl-0">
-        {PLAY_APPS.map((app) => {
-          const page = pageForPlayId(app.id);
-          return (
-            <li key={app.id} className="border-b border-border py-4">
-              <p className="text-subheading text-ink">
-                <AppName name={app.name} page={page} />
-                {app.nameBn ? <span lang="bn" className="ml-2 text-small font-normal text-ink-muted">{app.nameBn}</span> : null}
-              </p>
-              <p className="mt-1">{app.blurb}</p>
-              <p className="mt-1 text-small">
-                {page ? <><a href={page}>About the app</a> · </> : null}
-                <a href={playUrl(app.id)}>Get it on Google Play</a>
-                {app.privacy ? <> · <a href={app.privacy}>Privacy policy</a></> : null}
-              </p>
-            </li>
-          );
-        })}
+      <h2 id="ebooks">Ebooks and printable PDFs</h2>
+      <p><strong>On sale now.</strong> Written and published by us, in Bangla.</p>
+      <ul>
+        <li>Publish an iOS App Without a Mac: a step-by-step guide, ৳299</li>
+        <li>Primary school maths, Class 1 to Class 5: one printable PDF per class, ৳99 each</li>
       </ul>
+      <p>
+        <strong>Delivery:</strong> a download link right after payment, also sent
+        by email. See them in the <Link href="/shop">shop</Link>.
+      </p>
+
+      <h2 id="buying">Before you buy</h2>
+      <p>
+        Read the <Link href="/pricing">prices</Link>,{' '}
+        <Link href="/refund-policy">refund policy</Link>,{' '}
+        <Link href="/terms">terms of service</Link> and{' '}
+        <Link href="/privacy">privacy policy</Link>. Questions? Email{' '}
+        <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.
+      </p>
     </TextPage>
   );
 }
