@@ -8,6 +8,7 @@ const COMPANY = [
   { href: '/our-apps', label: 'Our Android apps' },
   { href: '/experience', label: 'My experience' },
   { href: 'https://guides.pickixo.com', label: 'App guides', external: true },
+  { href: '/pricing', label: 'Pricing' },
   { href: '/contact', label: 'Contact' },
   { href: '/shop', label: 'Shop: ebooks & tools' },
   { href: 'https://shop.pickixo.com', label: 'Amazon finds', external: true },
