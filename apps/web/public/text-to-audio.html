@@ -1,15 +1,38 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ফ্রি Text to Audio — বাংলা ও ইংরেজি | Pickixo</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:24px;line-height:1.7}textarea{width:100%;height:160px;font-size:17px;padding:12px;border-radius:12px}button{background:#2563eb;color:#fff;border:0;padding:12px 22px;border-radius:999px;font-size:16px;margin:8px 6px 0 0;cursor:pointer}select{padding:10px;border-radius:10px}</style></head><body>
-<h1>🎙️ ফ্রি Text to Audio</h1><p>লেখা বসান, শুনুন। বাংলা ও ইংরেজি — সম্পূর্ণ ফ্রি, সাইন-আপ লাগবে না।</p>
-<textarea id="t" placeholder="এখানে লেখা বসান...">আসসালামু আলাইকুম। পিকিক্সোতে স্বাগতম।</textarea><br>
+<meta name="description" content="লেখা বসান, শুনুন। বাংলা ও ইংরেজি ফ্রি Text to Audio, সাইন-আপ লাগে না।">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:#0f172a;background:#f5f7fa}
+.hero{background:linear-gradient(135deg,#0a84ff,#2563eb 55%,#06b6d4);color:#fff;padding:44px 20px 70px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:34px}.hero p{margin:0;opacity:.92}
+.wrap{max-width:760px;margin:-44px auto 40px;padding:0 16px}
+.card{background:#fff;border-radius:20px;box-shadow:0 12px 32px rgba(15,23,42,.14);padding:22px}
+textarea{width:100%;min-height:180px;border:1.5px solid #cbd5e1;border-radius:14px;padding:14px;font-size:17px;line-height:1.6;resize:vertical;font-family:inherit;text-align:left}
+textarea:focus{outline:2px solid #0a84ff;border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+select{padding:12px;border-radius:12px;border:1.5px solid #cbd5e1;font-size:15px;background:#fff}
+button{border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer}
+.play{background:#2563eb;color:#fff}.stop{background:#e2e8f0;color:#0f172a}
+.count{margin-left:auto;color:#64748b;font-size:13px}
+.pro{margin-top:18px;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;border-radius:16px;padding:18px}
+.pro b{font-size:17px}.pro p{margin:6px 0 12px;color:#475569}
+.pro a{display:inline-block;background:#f59e0b;color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:999px}
+.note{text-align:center;color:#64748b;font-size:13px;margin-top:16px}
+</style></head><body>
+<div class="hero"><h1>🎙️ ফ্রি Text to Audio</h1><p>লেখা বসান, শুনুন। বাংলা ও ইংরেজি — সম্পূর্ণ ফ্রি, সাইন-আপ লাগে না।</p></div>
+<div class="wrap"><div class="card">
+<textarea id="t" placeholder="এখানে লেখা বসান…">আসসালামু আলাইকুম। পিকিক্সোতে স্বাগতম।</textarea>
+<div class="row">
 <select id="lang"><option value="bn-BD">বাংলা</option><option value="en-US">English</option></select>
-<button onclick="speak()">▶ শুনুন</button><button onclick="speechSynthesis.cancel()">■ থামান</button>
-<p id="c"></p>
-<div style="background:#eef6ff;padding:16px;border-radius:12px"><b>MP3 ডাউনলোড ও লম্বা লেখা চান?</b><br>Pickixo Pro-তে পাবেন MP3 ফাইল, একাধিক ভয়েস ও বড় লেখা। <a href="/shop">দেখুন</a></div>
+<button class="play" onclick="play()">▶ শুনুন</button>
+<button class="stop" onclick="speechSynthesis.cancel()">■ থামান</button>
+<span class="count" id="c"></span>
+</div>
+<div class="pro"><b>⭐ Pro — MP3 ডাউনলোড</b><p>ভালো মানের বাংলাদেশি ভয়েসে MP3 ফাইল, লম্বা লেখা, ভিডিওর voiceover-এর জন্য।</p><a href="https://pickixo.com/agents">Pro নিতে চাই</a></div>
+</div><p class="note">ফ্রি ভয়েস আপনার ডিভাইসের ব্রাউজার থেকে আসে, তাই মান ডিভাইসভেদে আলাদা হতে পারে। © Pickixo</p></div>
 <script>
 const t=document.getElementById('t'),c=document.getElementById('c');
-t.oninput=()=>c.textContent=t.value.length+' অক্ষর';
-function speak(){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.value.slice(0,1000));u.lang=document.getElementById('lang').value;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith(u.lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}
-speechSynthesis.onvoiceschanged=()=>{};
+const upd=()=>c.textContent=t.value.length+' অক্ষর';t.oninput=upd;upd();
+function play(){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.value);u.lang=document.getElementById('lang').value;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(u.lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}
+speechSynthesis.getVoices();
 </script></body></html>
