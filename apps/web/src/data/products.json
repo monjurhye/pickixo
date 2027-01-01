@@ -159,5 +159,24 @@
       "অধ্যায় ৯ — জ্যামিতি",
       "অধ্যায় ১০ — উপাত্ত বিন্যস্তকরণ"
     ]
+  },
+  {
+    "slug": "pickixo-motion-ai",
+    "name": "Pickixo Motion AI Autopilot — Muse Edition v1.0",
+    "description": "YouTube Shorts তৈরির জন্য ২৪টি Pickixo Skill, অ্যানিমেশনের সোর্স কোড, বাংলা সেটআপ গাইড ও ৪৫ সেকেন্ডের নীরব ডেমো। নিজের Muse ও Azure অ্যাকাউন্ট ব্যবহার করুন।",
+    "priceBdt": 999,
+    "delivery": "ZIP download after payment, with a copy of the link by email",
+    "file": "pickixo-motion-ai-muse-v1.zip",
+    "kind": "tool",
+    "href": "/shop/pickixo-motion-ai",
+    "language": "Bangla & English",
+    "contents": [
+      "ভিডিওর বিষয় বাছাই, স্ক্রিপ্ট, দৃশ্য পরিকল্পনা ও SEO-এর জন্য Muse নির্দেশনা।",
+      "Remotion দিয়ে অ্যানিমেশন, ক্যাপশন ও 1080 × 1920 MP4 রেন্ডারের প্রজেক্ট।",
+      "Azure Speech F0 বা S0 দিয়ে ভয়েস যোগ করার কোড ও খরচের হিসাব।",
+      "YouTube Studio থেকে নেওয়া তথ্য দিয়ে প্রকাশের সংখ্যা ও সময় পরিকল্পনা।",
+      "সেটআপের জন্য কমান্ড চালাতে সক্ষম Linux পরিবেশ, Node.js, Python ও ইন্টারনেট প্রয়োজন।",
+      "দামটি শুধু ডাউনলোডযোগ্য প্যাকেজের জন্য। Muse, Azure ও Remotion-এর ফি বা লাইসেন্স অন্তর্ভুক্ত নয়। নিজে সেটআপ করতে হবে। স্বয়ংক্রিয় প্রকাশ বা সার্বক্ষণিক ক্লাউড সেবার নিশ্চয়তা নেই।"
+    ]
   }
 ]
