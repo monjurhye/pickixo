@@ -23,8 +23,8 @@
 /ai/*                       /                301
 /apps                       /                301
 /apps/*                     /                301
-/tools                      /shop/pickixo-motion-ai  302
-/tools/                     /shop/pickixo-motion-ai  302
+/tools                      /pickixo-tools  200
+/tools/                      /pickixo-tools  200
 /tools/*                    /                301
 /games                      /                301
 /games/*                    /                301
